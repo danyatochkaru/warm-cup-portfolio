@@ -272,8 +272,8 @@ export default function ParallaxDecor() {
 
       const cup = cupEl.getBoundingClientRect();
       const targetX = cup.left + cup.width / 2;
-      // Гладь кофе в SVG чашки: cy=62 из viewBox 185 -> 0.335 высоты элемента
-      const targetY = cup.top + cup.height * 0.335;
+      // Гладь напитка в SVG чашки: cy=69 из viewBox 185 -> 0.37 высоты элемента
+      const targetY = cup.top + cup.height * 0.37;
 
       if (steamEl) {
         steamEl.style.opacity =

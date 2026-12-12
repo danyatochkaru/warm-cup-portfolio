@@ -405,7 +405,8 @@ export default function BookingForm() {
               strokeWidth="5"
               strokeLinejoin="round"
             />
-            <ellipse cx="110" cy="62" rx="82" ry="16" fill="#4a2c1a" />
+            <ellipse cx="110" cy="62" rx="82" ry="16" fill="#f3e7d3" />
+            <ellipse cx="110" cy="69" rx="68" ry="11" fill="#835736" />
             <path
               d="M28 62 A 82 16 0 0 1 192 62"
               fill="none"
@@ -413,8 +414,8 @@ export default function BookingForm() {
               strokeWidth="5"
               strokeLinecap="round"
             />
-            <path d="M58 61 L 84 57" stroke="#faf4ea" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
-            <path d="M142 59 L 164 61" stroke="#faf4ea" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+            <path d="M62 68 L 86 64" stroke="#faf4ea" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+            <path d="M140 66 L 160 68" stroke="#faf4ea" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
             <g
               id="booking-steam"
               style={{ opacity: 0 }}
@@ -422,11 +423,11 @@ export default function BookingForm() {
               strokeWidth="5"
               strokeLinecap="round"
             >
-              <path className="steam-wisp" d="M84 54 C 78 44, 90 38, 84 14" />
-              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 56 C 104 44, 116 38, 110 10" />
-              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 54 C 130 44, 142 38, 136 14" />
+              <path className="steam-wisp" d="M84 62 C 78 50, 90 42, 84 14" />
+              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 64 C 104 50, 116 42, 110 10" />
+              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 62 C 130 50, 142 42, 136 14" />
             </g>
-            <ellipse cx="110" cy="64" rx="62" ry="9" fill="none" stroke="#faf4ea" strokeWidth="2.5" opacity="0.55" />
+            <ellipse cx="110" cy="69" rx="68" ry="11" fill="none" stroke="#faf4ea" strokeWidth="2.5" opacity="0.55" />
             <path
               d="M28 62 A 82 16 0 0 0 192 62"
               fill="none"
