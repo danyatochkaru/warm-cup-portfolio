@@ -219,7 +219,7 @@ export default function BookingForm() {
           </p>
         </div>
 
-        <div className="relative z-10 mx-auto mt-10 max-w-2xl rounded-[2rem] border border-coffee/10 bg-card p-6 shadow-sm sm:p-10">
+        <div className="relative z-10 mx-auto mt-10 max-w-2xl rounded-[2rem] border border-coffee/10 bg-card/70 p-6 shadow-sm backdrop-blur-md sm:p-10">
           {submitted ? (
             <div className="py-6 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-latte">

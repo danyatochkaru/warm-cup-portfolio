@@ -241,17 +241,22 @@ export default function ParallaxDecor() {
       const zoneW = Math.max(0, (W - 1152) / 2);
 
       const reviewsEl = document.getElementById("reviews");
-      const bookingEl = document.getElementById("booking");
       const cupEl = document.getElementById("booking-cup");
       const steamEl = document.getElementById("booking-steam");
-      if (!reviewsEl || !bookingEl || !cupEl) return;
+      if (!reviewsEl || !cupEl) return;
 
       const centerOf = (el: HTMLElement) => {
         const r = el.getBoundingClientRect();
         return y + r.top + r.height / 2 - H / 2;
       };
+      // y0 — центр секции отзывов, y1 — центр ЧАШКИ: при p=1 чашка
+      // стоит ровно по центру экрана, и вся вторая половина фазы B
+      // происходит уже при видимой чашке в нижней половине экрана.
       const y0 = centerOf(reviewsEl);
-      const y1 = centerOf(bookingEl);
+      // Чашка у конца страницы: её центр может быть ниже максимального
+      // скролла, тогда p=1 наступает на самом низу страницы.
+      const maxScrollY = Math.max(0, document.documentElement.scrollHeight - H);
+      const y1 = Math.min(centerOf(cupEl), maxScrollY);
       const denom = y1 - y0;
       const p = denom > 0 ? Math.min(1, Math.max(0, (y - y0) / denom)) : 0;
 
@@ -315,7 +320,8 @@ export default function ParallaxDecor() {
             // в начале и пик примерно на середине), затем с ускорением (e=r²)
             // падает в гладь, уменьшением вдвое и провалом под гладь в конце.
             const gatherEnd = turnAt + 0.28;
-            const finishAt = Math.min(0.96, gatherEnd + 0.3);
+            // Финиш не раньше 0.75 — иначе падение целиком уходит под экран.
+            const finishAt = Math.max(0.75, Math.min(0.96, gatherEnd + 0.3));
             const r = Math.min(1, Math.max(0, (p - gatherEnd) / (finishAt - gatherEnd)));
             const e = r * r;
             const xEase = r * r * (3 - 2 * r);
