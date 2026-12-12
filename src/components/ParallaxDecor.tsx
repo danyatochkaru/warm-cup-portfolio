@@ -238,7 +238,11 @@ export default function ParallaxDecor() {
     const items = Array.from(root.querySelectorAll<HTMLElement>("[data-speed]"));
     let ticking = false;
 
-    const update = () => {
+    let smoothedY = window.scrollY;
+    let rafId = 0;
+    let lastTime = 0;
+
+    const render = (sy: number) => {
       const H = window.innerHeight;
       const W = window.innerWidth;
       const y = window.scrollY;
@@ -264,7 +268,7 @@ export default function ParallaxDecor() {
       const maxScrollY = Math.max(0, document.documentElement.scrollHeight - H);
       const y1 = Math.min(y + footerEl.getBoundingClientRect().top - H + 56, maxScrollY);
       const denom = y1 - y0;
-      const p = denom > 0 ? Math.min(1, Math.max(0, (y - y0) / denom)) : 0;
+      const p = denom > 0 ? Math.min(1, Math.max(0, (sy - y0) / denom)) : 0;
 
       const cup = cupEl.getBoundingClientRect();
       const targetX = cup.left + cup.width / 2;
@@ -298,7 +302,7 @@ export default function ParallaxDecor() {
         };
 
         let x = startX;
-        let yPos = wrapPos(y);
+        let yPos = wrapPos(sy);
         let opacity = 1;
         let scale = 1;
 
@@ -349,21 +353,40 @@ export default function ParallaxDecor() {
         el.style.opacity = String(opacity);
         el.style.transform = `translate3d(${x}px, ${yPos}px, 0) rotate(${rotation}deg) scale(${scale})`;
       }
-      ticking = false;
+    };
+
+    const loop = (now: number) => {
+      const dt = Math.min(50, now - (lastTime || now));
+      lastTime = now;
+      const targetY = window.scrollY;
+      const diff = targetY - smoothedY;
+      if (Math.abs(diff) < 0.05) {
+        smoothedY = targetY;
+        render(smoothedY);
+        ticking = false;
+        rafId = 0;
+        return;
+      }
+      const alpha = 1 - Math.exp(-dt / 90);
+      smoothedY += diff * alpha;
+      render(smoothedY);
+      rafId = requestAnimationFrame(loop);
     };
 
     const onScroll = () => {
       if (!ticking) {
         ticking = true;
-        requestAnimationFrame(update);
+        lastTime = 0;
+        rafId = requestAnimationFrame(loop);
       }
     };
 
-    update();
+    render(smoothedY);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
