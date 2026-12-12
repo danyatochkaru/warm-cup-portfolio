@@ -40,6 +40,7 @@ export default function Menu() {
         <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
           {MENU_CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.id;
+            const isSeasonal = cat.id === "seasonal";
             return (
               <button
                 key={cat.id}
@@ -49,9 +50,19 @@ export default function Menu() {
                 className={
                   isActive
                     ? "rounded-full border bg-coffee text-cream border-coffee px-5 py-2.5 text-sm font-medium transition"
-                    : "rounded-full border bg-card text-coffee border-coffee/15 px-5 py-2.5 text-sm font-medium transition hover:border-caramel hover:text-caramel"
+                    : isSeasonal
+                      ? "rounded-full border border-caramel bg-linear-to-r from-caramel/25 to-latte px-5 py-2.5 text-sm font-semibold text-coffee shadow-sm transition hover:from-caramel/40 hover:to-caramel/20"
+                      : "rounded-full border bg-card text-coffee border-coffee/15 px-5 py-2.5 text-sm font-medium transition hover:border-caramel hover:text-caramel"
                 }
               >
+                {isSeasonal ? (
+                  <span
+                    aria-hidden="true"
+                    className={isActive ? "mr-1.5 text-cream" : "mr-1.5 text-caramel"}
+                  >
+                    ✦
+                  </span>
+                ) : null}
                 {cat.label}
               </button>
             );
