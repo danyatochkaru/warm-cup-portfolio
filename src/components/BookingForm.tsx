@@ -390,27 +390,16 @@ export default function BookingForm() {
 
         <div id="booking-cup" aria-hidden="true" className="relative z-0 mx-auto mt-10 w-40 overflow-visible sm:w-48">
           <svg viewBox="0 0 220 185" className="h-auto w-full overflow-visible" fill="none">
-            <g
-              id="booking-steam"
-              style={{ opacity: 0 }}
-              stroke="#b06a28"
-              strokeWidth="5"
-              strokeLinecap="round"
-            >
-              <path className="steam-wisp" d="M84 42 C 77 32, 91 26, 84 12" />
-              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 46 C 103 34, 117 28, 110 10" />
-              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 42 C 129 32, 143 26, 136 12" />
-            </g>
             <ellipse cx="110" cy="174" rx="70" ry="7" fill="#eadbc8" opacity="0.85" />
             <path
-              d="M186 80 C 212 84, 219 106, 207 125 C 197 139, 183 143, 171 139"
-              fill="none"
+              d="M186 76 C 213 79, 224 100, 213 123 C 203 141, 185 148, 168 142 L 174 124 C 186 128, 197 121, 202 108 C 206 96, 200 88, 188 86 Z"
+              fill="#fffdf8"
               stroke="#34251c"
-              strokeWidth="6"
-              strokeLinecap="round"
+              strokeWidth="5"
+              strokeLinejoin="round"
             />
             <path
-              d="M28 62 C 28 108, 40 148, 74 163 C 94 172, 126 172, 146 163 C 180 148, 192 108, 192 62 L 28 62 Z"
+              d="M28 62 C 28 104, 40 144, 72 158 C 84 164, 94 168, 104 168 L 116 168 C 126 168, 136 164, 148 158 C 180 144, 192 104, 192 62 Z"
               fill="#fffdf8"
               stroke="#34251c"
               strokeWidth="5"
@@ -436,6 +425,17 @@ export default function BookingForm() {
               strokeLinecap="round"
               opacity="0.55"
             />
+            <g
+              id="booking-steam"
+              style={{ opacity: 0 }}
+              stroke="#b06a28"
+              strokeWidth="5"
+              strokeLinecap="round"
+            >
+              <path className="steam-wisp" d="M84 58 C 77 45, 91 37, 84 14" />
+              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 60 C 103 46, 117 38, 110 10" />
+              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 58 C 129 45, 143 37, 136 14" />
+            </g>
           </svg>
         </div>
       </div>
