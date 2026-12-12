@@ -1,3 +1,10 @@
+"use client";
+
+import { useState } from "react";
+import Modal from "@/components/Modal";
+
+type LegalDoc = "privacy" | "offer";
+
 const NAV_LINKS = [
   { href: "#menu", label: "Меню" },
   { href: "#about", label: "О нас" },
@@ -7,6 +14,8 @@ const NAV_LINKS = [
 ];
 
 export default function Footer() {
+  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(null);
+
   return (
     <footer className="border-t border-coffee/10 bg-latte/40">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -52,6 +61,24 @@ export default function Footer() {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-coffee/10 py-5 text-sm">
+          <span className="font-semibold text-coffee">Правовая информация:</span>
+          <button
+            type="button"
+            onClick={() => setLegalDoc("privacy")}
+            className="text-muted transition-colors hover:text-caramel"
+          >
+            Политика конфиденциальности
+          </button>
+          <button
+            type="button"
+            onClick={() => setLegalDoc("offer")}
+            className="text-muted transition-colors hover:text-caramel"
+          >
+            Публичная оферта
+          </button>
+        </div>
+
         <div className="flex flex-col gap-2 border-t border-coffee/10 py-6 text-sm text-muted sm:flex-row sm:justify-between">
           <span>© 2026 Кофейня «Тёплая чашка»</span>
           <span>
@@ -66,6 +93,34 @@ export default function Footer() {
             </a>
           </span>
         </div>
+
+        <Modal
+          open={legalDoc !== null}
+          onClose={() => setLegalDoc(null)}
+          title={legalDoc === "offer" ? "Публичная оферта" : "Политика конфиденциальности"}
+        >
+          <div className="space-y-4">
+            <p className="leading-relaxed text-muted">
+              Это демонстрационный пример документа. Кофейня «Тёплая чашка» вымышлена,
+              все реквизиты и контактные данные на сайте тоже ненастоящие, поэтому у
+              этого текста нет юридической силы.
+            </p>
+            <p className="leading-relaxed text-muted">
+              {legalDoc === "offer"
+                ? "На реальном сайте в оферте были бы условия бронирования, цены и порядок оплаты. Здесь она показывает только то, где в подвале живут такие ссылки."
+                : "На реальном сайте в политике были бы оператор персональных данных, цели, сроки обработки и права пользователя. Здесь она показывает только то, где в подвале живут такие ссылки."}
+            </p>
+            <div className="pt-2 text-center">
+              <button
+                type="button"
+                onClick={() => setLegalDoc(null)}
+                className="rounded-full bg-caramel px-6 py-3 font-medium text-card transition hover:bg-caramel/85"
+              >
+                Понятно
+              </button>
+            </div>
+          </div>
+        </Modal>
       </div>
     </footer>
   );

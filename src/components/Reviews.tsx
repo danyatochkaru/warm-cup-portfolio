@@ -50,10 +50,23 @@ const REVIEWS: Review[] = [
 
 export default function Reviews() {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const review = REVIEWS[index];
 
-  const prev = () => setIndex((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
-  const next = () => setIndex((i) => (i + 1) % REVIEWS.length);
+  function goTo(i: number) {
+    setDirection(i > index ? 1 : -1);
+    setIndex(i);
+  }
+
+  function prev() {
+    setDirection(-1);
+    setIndex((i) => (i - 1 + REVIEWS.length) % REVIEWS.length);
+  }
+
+  function next() {
+    setDirection(1);
+    setIndex((i) => (i + 1) % REVIEWS.length);
+  }
 
   return (
     <section id="reviews" className="scroll-mt-24 py-16 sm:py-20">
@@ -70,7 +83,10 @@ export default function Reviews() {
         <div className="mx-auto mt-10 max-w-3xl">
           <article
             key={review.name}
-            className="review-enter flex min-h-[260px] flex-col items-center gap-5 rounded-3xl border border-coffee/10 bg-card p-8 text-center shadow-sm sm:p-10"
+            className={
+              (direction === 1 ? "review-enter-next" : "review-enter-prev") +
+              " flex min-h-[260px] flex-col items-center gap-5 rounded-3xl border border-coffee/10 bg-card p-8 text-center shadow-sm sm:p-10"
+            }
           >
             <div
               className="flex gap-1 text-lg"
@@ -119,7 +135,7 @@ export default function Reviews() {
                 <button
                   key={r.name}
                   type="button"
-                  onClick={() => setIndex(i)}
+                  onClick={() => goTo(i)}
                   aria-label={`Отзыв ${i + 1}: ${r.name}`}
                   aria-current={i === index || undefined}
                   className={

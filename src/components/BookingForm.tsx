@@ -32,11 +32,27 @@ function formatPhone(value: string): string {
   return result;
 }
 
+function toISODate(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(
+    2,
+    "0",
+  )}`;
+}
+
 function todayISO(): string {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
+  return toISODate(new Date());
+}
+
+// Ровно месяц вперёд от base с клампом дня (31 янв -> 28/29 фев)
+function maxBookingDate(base: Date = new Date()): Date {
+  const max = new Date(base.getFullYear(), base.getMonth() + 1, 1);
+  const lastDay = new Date(max.getFullYear(), max.getMonth() + 1, 0).getDate();
+  max.setDate(Math.min(base.getDate(), lastDay));
+  return max;
+}
+
+function maxBookingISO(): string {
+  return toISODate(maxBookingDate());
 }
 
 const MONTH_NAMES = [
@@ -74,10 +90,18 @@ export default function BookingForm() {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [viewYear, setViewYear] = useState(2000);
   const [viewMonth, setViewMonth] = useState(0);
-  const [todayInfo, setTodayInfo] = useState<{ iso: string; yearMonth: number }>({
+  const [todayInfo, setTodayInfo] = useState<{
+    iso: string;
+    yearMonth: number;
+    maxIso: string;
+    maxYearMonth: number;
+  }>({
     iso: "",
     yearMonth: 0,
+    maxIso: "",
+    maxYearMonth: 0,
   });
+  const [policyOpen, setPolicyOpen] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -96,6 +120,9 @@ export default function BookingForm() {
       nextErrors.date = "Выберите дату визита";
     } else if (date < todayISO()) {
       nextErrors.date = "Дата не может быть в прошлом";
+    } else if (date > maxBookingISO()) {
+      nextErrors.date =
+        "Бронирование открыто только на месяц вперёд — выберите, пожалуйста, более раннюю дату";
     }
 
     if (nextErrors.name || nextErrors.phone || nextErrors.date) {
@@ -117,9 +144,12 @@ export default function BookingForm() {
 
   function openCalendar() {
     const now = new Date();
+    const maxDate = maxBookingDate(now);
     setTodayInfo({
       iso: todayISO(),
       yearMonth: now.getFullYear() * 12 + now.getMonth(),
+      maxIso: toISODate(maxDate),
+      maxYearMonth: maxDate.getFullYear() * 12 + maxDate.getMonth(),
     });
     if (date) {
       const [year, month] = date.split("-").map(Number);
@@ -174,6 +204,9 @@ export default function BookingForm() {
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
   const isPrevDisabled =
     todayInfo.iso !== "" && viewYear * 12 + viewMonth <= todayInfo.yearMonth;
+  const isNextDisabled =
+    todayInfo.maxIso !== "" &&
+    viewYear * 12 + viewMonth >= todayInfo.maxYearMonth;
 
   return (
     <section id="booking" className="scroll-mt-24 py-16 sm:py-20">
@@ -339,8 +372,15 @@ export default function BookingForm() {
                   Забронировать
                 </button>
                 <p className="mt-4 text-xs text-muted">
-                  Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Это
-                  демонстрационная форма — данные никуда не отправляются.
+                  Нажимая кнопку, вы соглашаетесь с{" "}
+                  <button
+                    type="button"
+                    onClick={() => setPolicyOpen(true)}
+                    className="font-medium text-coffee underline decoration-caramel underline-offset-2 transition hover:text-caramel"
+                  >
+                    политикой обработки персональных данных
+                  </button>
+                  . Это демонстрационная форма — данные никуда не отправляются.
                 </p>
               </div>
             </form>
@@ -385,6 +425,7 @@ export default function BookingForm() {
             <button
               type="button"
               onClick={nextMonth}
+              disabled={isNextDisabled}
               aria-label="Следующий месяц"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-coffee/15 text-coffee transition hover:bg-latte/60 disabled:cursor-not-allowed disabled:opacity-30"
             >
@@ -422,6 +463,7 @@ export default function BookingForm() {
             {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
               const iso = dayISO(day);
               const isPast = iso < today;
+              const isTooFar = todayInfo.maxIso !== "" && iso > todayInfo.maxIso;
               const isSelected = iso === date;
               const isToday = iso === today;
 
@@ -429,7 +471,7 @@ export default function BookingForm() {
                 <button
                   key={day}
                   type="button"
-                  disabled={isPast}
+                  disabled={isPast || isTooFar}
                   onClick={() => selectDay(day)}
                   aria-label={`${day} ${MONTH_NAMES[viewMonth]} ${viewYear}`}
                   aria-pressed={isSelected}
@@ -437,7 +479,7 @@ export default function BookingForm() {
                     "flex aspect-square items-center justify-center rounded-full text-sm transition " +
                     (isSelected
                       ? "bg-caramel font-semibold text-card"
-                      : isPast
+                      : isPast || isTooFar
                         ? "cursor-not-allowed text-coffee/25"
                         : "text-coffee hover:bg-latte" + (isToday ? " ring-1 ring-caramel" : ""))
                   }
@@ -449,8 +491,36 @@ export default function BookingForm() {
           </div>
 
           <p className="mt-5 text-center text-sm text-muted">
-            {date ? `Выбрано: ${formattedDate}` : "Выберите день — даты в прошлом недоступны"}
+            {date ? `Выбрано: ${formattedDate}` : "Ждём вас каждый день!"}
           </p>
+        </div>
+      </Modal>
+
+      <Modal
+        open={policyOpen}
+        onClose={() => setPolicyOpen(false)}
+        title="Политика обработки персональных данных"
+      >
+        <div className="space-y-4">
+          <p className="leading-relaxed text-muted">
+            Этот текст — демонстрационный. Сайт кофейни «Тёплая чашка» создан для
+            портфолио: кофейня вымышлена, а форма бронирования никуда не отправляет
+            и не сохраняет введённые данные.
+          </p>
+          <p className="leading-relaxed text-muted">
+            На настоящем сайте здесь была бы полноценная политика обработки
+            персональных данных с оператором, целями и сроками обработки. Для
+            демо-проекта она не создаётся и не имеет юридической силы.
+          </p>
+          <div className="pt-2 text-center">
+            <button
+              type="button"
+              onClick={() => setPolicyOpen(false)}
+              className="rounded-full bg-caramel px-6 py-3 font-medium text-card transition hover:bg-caramel/85"
+            >
+              Понятно
+            </button>
+          </div>
         </div>
       </Modal>
     </section>

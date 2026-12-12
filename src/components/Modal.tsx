@@ -50,31 +50,32 @@ export default function Modal({
         aria-label={title}
         onClick={(e) => e.stopPropagation()}
         className={
-          "relative max-h-[85vh] w-full overflow-y-auto rounded-[2rem] border border-coffee/10 bg-card p-6 shadow-xl sm:p-8 " +
+          "flex max-h-[85vh] w-full flex-col overflow-hidden rounded-[2rem] border border-coffee/10 bg-card shadow-xl " +
           (wide ? "max-w-4xl" : "max-w-lg")
         }
       >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Закрыть"
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-coffee/15 text-coffee transition hover:bg-latte/60"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={1.8}
-            className="h-5 w-5"
-            aria-hidden
+        <div className="flex items-center justify-between gap-4 border-b border-coffee/10 px-6 py-4 sm:px-8">
+          <h2 className="font-display text-2xl text-coffee">{title}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Закрыть"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-coffee/15 text-coffee transition hover:bg-latte/60"
           >
-            <line x1="6" y1="6" x2="18" y2="18" />
-            <line x1="18" y1="6" x2="6" y2="18" />
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              className="h-5 w-5"
+              aria-hidden
+            >
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
 
-        <h2 className="pr-10 font-display text-2xl text-coffee">{title}</h2>
-
-        <div className="mt-4">{children}</div>
+        <div className="overflow-y-auto px-6 py-5 sm:px-8 sm:py-6">{children}</div>
       </div>
     </div>
   );
