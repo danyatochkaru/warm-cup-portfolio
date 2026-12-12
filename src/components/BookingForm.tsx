@@ -423,9 +423,9 @@ export default function BookingForm() {
               strokeWidth="5"
               strokeLinecap="round"
             >
-              <path className="steam-wisp" d="M84 62 C 78 50, 90 42, 84 14" />
-              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 64 C 104 50, 116 42, 110 10" />
-              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 62 C 130 50, 142 42, 136 14" />
+              <path className="steam-wisp" d="M84 56 C 78 44, 90 36, 84 14" />
+              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 58 C 104 44, 116 36, 110 10" />
+              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 56 C 130 44, 142 36, 136 14" />
             </g>
             <ellipse cx="110" cy="69" rx="68" ry="11" fill="none" stroke="#faf4ea" strokeWidth="2.5" opacity="0.55" />
             <path
