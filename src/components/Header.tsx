@@ -55,7 +55,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <a
               href="#booking"
-              className="rounded-full bg-caramel px-5 py-2.5 text-sm font-medium text-card transition hover:bg-caramel/85"
+              className="hidden sm:inline-block rounded-full bg-caramel px-5 py-2.5 text-sm font-medium text-card transition hover:bg-caramel/85"
             >
               Забронировать
             </a>

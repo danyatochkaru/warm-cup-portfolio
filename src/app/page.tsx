@@ -8,10 +8,12 @@ import Reviews from "@/components/Reviews";
 import Contacts from "@/components/Contacts";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
+import ParallaxDecor from "@/components/ParallaxDecor";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-cream text-coffee">
+      <ParallaxDecor />
       <Header />
       <main>
         <Hero />
