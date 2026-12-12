@@ -9,6 +9,7 @@ import Contacts from "@/components/Contacts";
 import BookingForm from "@/components/BookingForm";
 import Footer from "@/components/Footer";
 import ParallaxDecor from "@/components/ParallaxDecor";
+import SeasonalPopup from "@/components/SeasonalPopup";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
         <BookingForm />
       </main>
       <Footer />
+      <SeasonalPopup />
     </div>
   );
 }

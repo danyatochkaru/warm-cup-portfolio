@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Modal from "@/components/Modal";
 import {
   MENU_CATEGORIES,
@@ -15,6 +15,12 @@ function formatPrice(price: number): string {
 export default function Menu() {
   const [activeCategory, setActiveCategory] = useState<MenuCategoryId>("coffee");
   const [fullOpen, setFullOpen] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setActiveCategory("seasonal");
+    window.addEventListener("warm-cup:open-seasonal", handler);
+    return () => window.removeEventListener("warm-cup:open-seasonal", handler);
+  }, []);
 
   const visibleItems = MENU_ITEMS.filter(
     (item) => item.category === activeCategory,
