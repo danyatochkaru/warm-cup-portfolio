@@ -102,8 +102,10 @@ export default function BookingForm() {
     maxYearMonth: 0,
   });
   const [policyOpen, setPolicyOpen] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const nextErrors: FieldErrors = {};
@@ -131,7 +133,28 @@ export default function BookingForm() {
     }
 
     setErrors({});
-    setSubmitted(true);
+    setFormError("");
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("/api/booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone,
+          date,
+          comment,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error("Booking request failed");
+      }
+      setSubmitted(true);
+    } catch {
+      setFormError("Не удалось отправить заявку. Попробуйте ещё раз.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function handleReset() {
@@ -140,6 +163,7 @@ export default function BookingForm() {
     setDate("");
     setComment("");
     setErrors({});
+    setFormError("");
   }
 
   function openCalendar() {
@@ -366,11 +390,20 @@ export default function BookingForm() {
               </div>
 
               <div className="pt-2 sm:col-span-2">
+                {formError ? (
+                  <p
+                    role="alert"
+                    className="mb-4 rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+                  >
+                    {formError}
+                  </p>
+                ) : null}
                 <button
                   type="submit"
-                  className="w-full rounded-full bg-caramel px-8 py-3.5 font-medium text-card transition hover:bg-caramel/85 sm:w-auto"
+                  disabled={isSubmitting}
+                  className="w-full rounded-full bg-caramel px-8 py-3.5 font-medium text-card transition hover:bg-caramel/85 disabled:opacity-60 sm:w-auto"
                 >
-                  Забронировать
+                  {isSubmitting ? "Отправляю…" : "Забронировать"}
                 </button>
                 <p className="mt-4 text-xs text-muted">
                   Нажимая кнопку, вы соглашаетесь с{" "}
