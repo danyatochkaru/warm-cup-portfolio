@@ -13,6 +13,7 @@ type DecorItem = {
   opacityClass: string;
   colorClass: string;
   delay: number;
+  spread: number;
 };
 
 const DECOR_ITEMS: DecorItem[] = [
@@ -28,6 +29,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
     delay: 0,
+    spread: -30,
   },
   {
     id: "left-2",
@@ -40,6 +42,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
     delay: 0.05,
+    spread: -14,
   },
   {
     id: "left-3",
@@ -52,6 +55,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
     delay: 0.1,
+    spread: 0,
   },
   {
     id: "left-4",
@@ -64,6 +68,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-15",
     colorClass: "text-[#8a5a33]",
     delay: 0.15,
+    spread: 16,
   },
   {
     id: "left-5",
@@ -76,6 +81,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
     delay: 0.2,
+    spread: 30,
   },
   {
     id: "left-6",
@@ -88,6 +94,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
     delay: 0.25,
+    spread: -22,
   },
   {
     id: "left-7",
@@ -100,6 +107,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
     delay: 0.3,
+    spread: 8,
   },
   // ---- Правая сторона ----
   {
@@ -113,6 +121,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
     delay: 0.08,
+    spread: 22,
   },
   {
     id: "right-2",
@@ -125,6 +134,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
     delay: 0.13,
+    spread: -8,
   },
   {
     id: "right-3",
@@ -137,6 +147,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
     delay: 0.18,
+    spread: 30,
   },
   {
     id: "right-4",
@@ -149,6 +160,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-30",
     colorClass: "text-[#8a5a33]",
     delay: 0.23,
+    spread: -28,
   },
   {
     id: "right-5",
@@ -161,6 +173,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
     delay: 0.28,
+    spread: 4,
   },
   {
     id: "right-6",
@@ -173,6 +186,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
     delay: 0.33,
+    spread: -18,
   },
   {
     id: "right-7",
@@ -185,6 +199,7 @@ const DECOR_ITEMS: DecorItem[] = [
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
     delay: 0.38,
+    spread: 14,
   },
 ];
 
@@ -274,31 +289,37 @@ export default function ParallaxDecor() {
         let scale = 1;
 
         if (p > 0) {
-          // Каждое зерно стартует сразу (непрерывно с фазы A), но летит свою
-          // длительность 0.85..0.98 от участка p — прибытия разнесены по времени.
-          const pi = Math.min(1, Math.max(0, p / (0.85 + delay * 0.35)));
           const targetBeanX = targetX - beanW / 2;
           const rimBeanY = targetY - beanH / 2;
-          const gatherY = rimBeanY - 110;
+          // Точка сбора: над чашкой, но не ниже видимой зоны экрана,
+          // иначе зёрна собирались бы под экраном и были не видны,
+          // пока форма только появляется в кадре.
+          const gatherTopY = Math.min(rimBeanY - 110, H - 170 - beanH / 2);
+          const gatherLeftX = targetBeanX;
+          const pGather = 0.4 + delay * 0.4;
           const startFallY = wrapPos(y0);
+          const spread = Number(el.dataset.spread || 0);
 
-          if (pi <= 0.5) {
-            // Сегмент 1: сбор в точку над чашкой (gatherY — выше глади на 110px,
-            // по центру). Зерно из любой точки (в т.ч. ниже чашки) сначала
-            // поднимается/подлетает к этой точке, а НЕ идёт в стенки чашки.
-            const t = pi / 0.5;
+          // Индивидуальные смещения точки сбора: облако вокруг центра, а не одна точка
+          const gatherOffsetX = spread * 2.2;
+          const gatherTopYI = gatherTopY + (offset - 0.36) * 120;
+          const gatherLeftXI = gatherLeftX + gatherOffsetX;
+
+          if (p <= pGather) {
+            // Сегмент 1: плавный поворот траектории в точку сбора у низа экрана по центру
+            const t = p / pGather;
             const e = t * t * (3 - 2 * t);
-            x = startX + (targetBeanX - startX) * e;
-            yPos = startFallY + (gatherY - startFallY) * e;
+            x = startX + (gatherLeftXI - startX) * e;
+            yPos = startFallY + (gatherTopYI - startFallY) * e;
           } else {
-            // Сегмент 2: строго вертикальное падение по центру в гладь,
-            // с ускорением (easeInQuad — как под гравитацией).
-            const t = (pi - 0.5) / 0.5;
-            const e = t * t;
-            x = targetBeanX;
-            yPos = gatherY + (rimBeanY - gatherY) * e;
-            if (t > 0.8) {
-              const sink = (t - 0.8) / 0.2;
+            // Сегмент 2: из точки сбора — в гладь чашки (цель едет вверх вместе
+            // с чашкой, зерно встречает её и проваливается под гладь с fade)
+            const r = Math.min(1, Math.max(0, (p - pGather) / (1 - pGather)));
+            const e = r * r;
+            x = gatherLeftXI + (targetBeanX + spread - gatherLeftXI) * e;
+            yPos = gatherTopYI + (rimBeanY - gatherTopYI) * e;
+            if (r > 0.85) {
+              const sink = (r - 0.85) / 0.15;
               opacity = 1 - sink;
               scale = 1 - 0.55 * sink;
               yPos += sink * 10;
@@ -345,6 +366,7 @@ export default function ParallaxDecor() {
           data-offset={item.offset}
           data-side={item.side}
           data-delay={item.delay}
+          data-spread={item.spread}
         >
           <span
             className={`block ${item.sizeClass} ${item.opacityClass} ${item.colorClass}`}
