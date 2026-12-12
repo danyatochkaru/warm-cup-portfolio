@@ -390,7 +390,7 @@ export default function BookingForm() {
 
         <div id="booking-cup" aria-hidden="true" className="relative z-0 mx-auto mt-10 w-40 overflow-visible sm:w-48">
           <svg viewBox="0 0 220 185" className="h-auto w-full overflow-visible" fill="none">
-            <ellipse cx="110" cy="173" rx="48" ry="5" fill="#eadbc8" opacity="0.5" />
+            <ellipse cx="110" cy="170" rx="48" ry="5" fill="#eadbc8" opacity="0.5" />
             <path
               d="M186 76 C 213 79, 224 100, 213 123 C 203 141, 185 148, 168 142 L 174 124 C 186 128, 197 121, 202 108 C 206 96, 200 88, 188 86 Z"
               fill="#fffdf8"
@@ -422,9 +422,9 @@ export default function BookingForm() {
               strokeWidth="5"
               strokeLinecap="round"
             >
-              <path className="steam-wisp" d="M84 58 C 78 48, 90 40, 84 14" />
-              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 60 C 104 48, 116 40, 110 10" />
-              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 58 C 130 48, 142 40, 136 14" />
+              <path className="steam-wisp" d="M84 54 C 78 44, 90 38, 84 14" />
+              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 56 C 104 44, 116 38, 110 10" />
+              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 54 C 130 44, 142 38, 136 14" />
             </g>
             <ellipse cx="110" cy="64" rx="62" ry="9" fill="none" stroke="#faf4ea" strokeWidth="2.5" opacity="0.55" />
             <path
