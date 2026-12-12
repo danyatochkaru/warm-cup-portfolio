@@ -401,25 +401,41 @@ export default function BookingForm() {
               <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 46 C 103 34, 117 28, 110 10" />
               <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 42 C 129 32, 143 26, 136 12" />
             </g>
-            <ellipse cx="110" cy="170" rx="80" ry="10" fill="#eadbc8" />
+            <ellipse cx="110" cy="174" rx="70" ry="7" fill="#eadbc8" opacity="0.85" />
             <path
-              d="M45 62 L175 62 L165 146 C 163 159, 152 166, 139 166 L81 166 C 68 166, 57 159, 55 146 Z"
-              fill="#fffdf8"
-              stroke="#b06a28"
-              strokeWidth="3"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M172 82 C 197 86, 199 118, 166 124"
+              d="M186 80 C 212 84, 219 106, 207 125 C 197 139, 183 143, 171 139"
               fill="none"
-              stroke="#b06a28"
+              stroke="#34251c"
               strokeWidth="6"
               strokeLinecap="round"
             />
-            <ellipse cx="110" cy="62" rx="65" ry="12" fill="#4a2c1a" />
-            <ellipse cx="95" cy="59" rx="28" ry="5" fill="#6f4a2f" opacity="0.85" />
-            <ellipse cx="110" cy="112" rx="13" ry="18" fill="#b06a28" opacity="0.55" transform="rotate(18 110 112)" />
-            <path d="M110 95 C 103 105, 117 119, 110 129" stroke="#fffdf8" strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.8" />
+            <path
+              d="M28 62 C 28 108, 40 148, 74 163 C 94 172, 126 172, 146 163 C 180 148, 192 108, 192 62 L 28 62 Z"
+              fill="#fffdf8"
+              stroke="#34251c"
+              strokeWidth="5"
+              strokeLinejoin="round"
+            />
+            <ellipse cx="110" cy="62" rx="82" ry="16" fill="#4a2c1a" stroke="#34251c" strokeWidth="5" />
+            <ellipse cx="110" cy="64" rx="62" ry="9" fill="none" stroke="#faf4ea" strokeWidth="2.5" opacity="0.55" />
+            <path d="M58 61 L 84 57" stroke="#faf4ea" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+            <path d="M142 59 L 164 61" stroke="#faf4ea" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+            <path
+              d="M54 88 C 56 104, 60 119, 66 131"
+              fill="none"
+              stroke="#34251c"
+              strokeWidth="4"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
+            <path
+              d="M68 140 L 72 148"
+              fill="none"
+              stroke="#34251c"
+              strokeWidth="4"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
           </svg>
         </div>
       </div>
