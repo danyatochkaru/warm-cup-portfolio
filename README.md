@@ -72,7 +72,7 @@ src/
 
 Сайт статичный (обе страницы prerendered), поэтому деплой тривиален. На Vercel — импортировать репозиторий, фреймворк определится как Next.js. На Netlify — build command `bun run build`, publish `.next` (или использовать Next.js runtime плагин).
 
-Деплой: _ссылка появится после публикации_
+Деплой: [warm-cup-portfolio.vercel.app](https://warm-cup-portfolio.vercel.app/)
 
 ## Чего здесь нет (осознанно)
 
