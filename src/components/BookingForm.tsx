@@ -399,7 +399,7 @@ export default function BookingForm() {
               strokeLinejoin="round"
             />
             <path
-              d="M28 62 C 28 104, 40 144, 72 158 C 84 164, 94 168, 104 168 L 116 168 C 126 168, 136 164, 148 158 C 180 144, 192 104, 192 62 Z"
+              d="M28 62 C 27 100, 34 136, 58 152 C 70 161, 80 166, 92 166 L 128 166 C 140 166, 150 161, 162 152 C 186 136, 193 100, 192 62 Z"
               fill="#fffdf8"
               stroke="#34251c"
               strokeWidth="5"
@@ -428,13 +428,13 @@ export default function BookingForm() {
             <g
               id="booking-steam"
               style={{ opacity: 0 }}
-              stroke="#b06a28"
+              stroke="#c98a4b"
               strokeWidth="5"
               strokeLinecap="round"
             >
-              <path className="steam-wisp" d="M84 58 C 77 45, 91 37, 84 14" />
-              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 60 C 103 46, 117 38, 110 10" />
-              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 58 C 129 45, 143 37, 136 14" />
+              <path className="steam-wisp" d="M84 70 C 78 56, 90 46, 84 14" />
+              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 72 C 104 56, 116 46, 110 10" />
+              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 70 C 130 56, 142 46, 136 14" />
             </g>
           </svg>
         </div>
