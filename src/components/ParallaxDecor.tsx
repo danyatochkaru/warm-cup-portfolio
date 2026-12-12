@@ -30,7 +30,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -18,
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
-    offset: "2.5%",
+    offset: "8%",
   },
   {
     id: "left-2",
@@ -42,7 +42,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 10,
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
-    offset: "4%",
+    offset: "42%",
     filled: false,
   },
   {
@@ -55,7 +55,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 24,
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
-    offset: "2%",
+    offset: "18%",
   },
   {
     id: "left-4",
@@ -67,7 +67,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -8,
     opacityClass: "opacity-15",
     colorClass: "text-[#8a5a33]",
-    offset: "4.5%",
+    offset: "55%",
     filled: true,
   },
   {
@@ -80,7 +80,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 30,
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
-    offset: "3%",
+    offset: "28%",
   },
   {
     id: "left-6",
@@ -92,7 +92,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -14,
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
-    offset: "2.5%",
+    offset: "64%",
     filled: false,
   },
   {
@@ -105,7 +105,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 16,
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
-    offset: "4%",
+    offset: "12%",
   },
   // ---- Правая сторона ----
   {
@@ -118,7 +118,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 12,
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
-    offset: "3.5%",
+    offset: "16%",
     filled: true,
   },
   {
@@ -131,7 +131,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -22,
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
-    offset: "2%",
+    offset: "52%",
   },
   {
     id: "right-3",
@@ -143,7 +143,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -6,
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
-    offset: "4.5%",
+    offset: "30%",
     filled: false,
   },
   {
@@ -156,7 +156,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 18,
     opacityClass: "opacity-30",
     colorClass: "text-[#8a5a33]",
-    offset: "3%",
+    offset: "58%",
   },
   {
     id: "right-5",
@@ -168,7 +168,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 8,
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
-    offset: "2.5%",
+    offset: "8%",
     filled: true,
   },
   {
@@ -181,7 +181,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -28,
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
-    offset: "4%",
+    offset: "44%",
   },
   {
     id: "right-7",
@@ -193,7 +193,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 14,
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
-    offset: "3%",
+    offset: "22%",
     filled: false,
   },
 ];
@@ -283,33 +283,39 @@ export default function ParallaxDecor() {
     };
   }, []);
 
+  const renderItem = (item: DecorItem) => (
+    <span
+      key={item.id}
+      className="absolute will-change-transform"
+      style={
+        item.side === "left"
+          ? { left: item.offset, top: 0 }
+          : { right: item.offset, top: 0 }
+      }
+      data-speed={item.speed}
+      data-rotation={item.rotation}
+      data-base-top={item.baseTop}
+    >
+      <span
+        className={`block ${item.sizeClass} ${item.opacityClass} ${item.colorClass}`}
+      >
+        {item.type === "bean" ? <BeanSvg /> : <CupSvg filled={item.filled} />}
+      </span>
+    </span>
+  );
+
   return (
     <div
       aria-hidden="true"
       ref={rootRef}
       className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden 2xl:block"
     >
-      {DECOR_ITEMS.map((item) => {
-        const side = item.side;
-        const left = side === "left" ? item.offset : undefined;
-        const right = side === "right" ? item.offset : undefined;
-        return (
-          <span
-            key={item.id}
-            className="absolute will-change-transform"
-            style={side === "left" ? { left, top: 0 } : { right, top: 0 }}
-            data-speed={item.speed}
-            data-rotation={item.rotation}
-            data-base-top={item.baseTop}
-          >
-            <span
-              className={`block ${item.sizeClass} ${item.opacityClass} ${item.colorClass}`}
-            >
-              {item.type === "bean" ? <BeanSvg /> : <CupSvg filled={item.filled} />}
-            </span>
-          </span>
-        );
-      })}
+      <div className="absolute inset-y-0 left-0 w-[calc((100vw-72rem)/2)]">
+        {DECOR_ITEMS.filter((item) => item.side === "left").map(renderItem)}
+      </div>
+      <div className="absolute inset-y-0 right-0 w-[calc((100vw-72rem)/2)]">
+        {DECOR_ITEMS.filter((item) => item.side === "right").map(renderItem)}
+      </div>
     </div>
   );
 }
