@@ -219,7 +219,7 @@ export default function BookingForm() {
           </p>
         </div>
 
-        <div className="mx-auto mt-10 max-w-2xl rounded-[2rem] border border-coffee/10 bg-card p-6 shadow-sm sm:p-10">
+        <div className="relative z-10 mx-auto mt-10 max-w-2xl rounded-[2rem] border border-coffee/10 bg-card p-6 shadow-sm sm:p-10">
           {submitted ? (
             <div className="py-6 text-center">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-latte">
@@ -388,8 +388,8 @@ export default function BookingForm() {
           )}
         </div>
 
-        <div id="booking-cup" aria-hidden="true" className="relative mx-auto mt-10 w-40 sm:w-48">
-          <svg viewBox="0 0 220 185" className="h-auto w-full" fill="none">
+        <div id="booking-cup" aria-hidden="true" className="relative z-0 mx-auto mt-10 w-40 overflow-visible sm:w-48">
+          <svg viewBox="0 0 220 185" className="h-auto w-full overflow-visible" fill="none">
             <g
               id="booking-steam"
               style={{ opacity: 0 }}

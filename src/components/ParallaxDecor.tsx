@@ -318,10 +318,13 @@ export default function ParallaxDecor() {
             const e = r * r;
             x = gatherLeftXI + (targetBeanX + spread - gatherLeftXI) * e;
             yPos = gatherTopYI + (rimBeanY - gatherTopYI) * e;
+            // После сбора в облако зерно плавно уменьшается вдвое к глади:
+            // размер становится пропорциональным чашке, а не исходному крупному.
+            scale = 1 - 0.5 * e;
             if (r > 0.85) {
-              const sink = (r - 0.85) / 0.15;
+              const sink = (r - 0.85) / 0.2;
               opacity = 1 - sink;
-              scale = 1 - 0.55 * sink;
+              scale *= 1 - 0.55 * sink;
               yPos += sink * 10;
             }
           }
