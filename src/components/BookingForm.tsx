@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import Modal from "@/components/Modal";
 
 type FieldErrors = {
   name?: string;
@@ -16,12 +17,44 @@ function isValidPhone(value: string): boolean {
   return false;
 }
 
+function formatPhone(value: string): string {
+  let digits = value.replace(/\D/g, "");
+  if (digits.startsWith("8")) digits = "7" + digits.slice(1);
+  if (digits.length === 0) return "";
+  if (!digits.startsWith("7")) digits = "7" + digits;
+  digits = digits.slice(0, 11);
+  const rest = digits.slice(1);
+  let result = "+7";
+  if (rest.length > 0) result += ` (${rest.slice(0, 3)}`;
+  if (rest.length > 3) result += `) ${rest.slice(3, 6)}`;
+  if (rest.length > 6) result += `-${rest.slice(6, 8)}`;
+  if (rest.length > 8) result += `-${rest.slice(8, 10)}`;
+  return result;
+}
+
 function todayISO(): string {
   const now = new Date();
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
   return `${now.getFullYear()}-${month}-${day}`;
 }
+
+const MONTH_NAMES = [
+  "Январь",
+  "Февраль",
+  "Март",
+  "Апрель",
+  "Май",
+  "Июнь",
+  "Июль",
+  "Август",
+  "Сентябрь",
+  "Октябрь",
+  "Ноябрь",
+  "Декабрь",
+];
+
+const WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 
 const fieldBase =
   "w-full rounded-2xl border bg-cream/50 px-4 py-3 text-coffee placeholder:text-muted/70 outline-none transition focus:border-caramel focus:ring-2 focus:ring-caramel/30";
@@ -38,6 +71,13 @@ export default function BookingForm() {
   const [comment, setComment] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [viewYear, setViewYear] = useState(2000);
+  const [viewMonth, setViewMonth] = useState(0);
+  const [todayInfo, setTodayInfo] = useState<{ iso: string; yearMonth: number }>({
+    iso: "",
+    yearMonth: 0,
+  });
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -75,6 +115,51 @@ export default function BookingForm() {
     setErrors({});
   }
 
+  function openCalendar() {
+    const now = new Date();
+    setTodayInfo({
+      iso: todayISO(),
+      yearMonth: now.getFullYear() * 12 + now.getMonth(),
+    });
+    if (date) {
+      const [year, month] = date.split("-").map(Number);
+      setViewYear(year);
+      setViewMonth(month - 1);
+    } else {
+      setViewYear(now.getFullYear());
+      setViewMonth(now.getMonth());
+    }
+    setCalendarOpen(true);
+  }
+
+  function prevMonth() {
+    if (viewMonth - 1 < 0) {
+      setViewMonth(11);
+      setViewYear((prev) => prev - 1);
+    } else {
+      setViewMonth((prev) => prev - 1);
+    }
+  }
+
+  function nextMonth() {
+    if (viewMonth + 1 > 11) {
+      setViewMonth(0);
+      setViewYear((prev) => prev + 1);
+    } else {
+      setViewMonth((prev) => prev + 1);
+    }
+  }
+
+  function dayISO(day: number): string {
+    return `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  }
+
+  function selectDay(day: number) {
+    setDate(dayISO(day));
+    if (errors.date) setErrors((prev) => ({ ...prev, date: undefined }));
+    setCalendarOpen(false);
+  }
+
   const trimmedName = name.trim();
   const formattedDate = date
     ? new Date(`${date}T00:00:00`).toLocaleDateString("ru-RU", {
@@ -83,6 +168,12 @@ export default function BookingForm() {
         weekday: "long",
       })
     : "";
+
+  const today = todayInfo.iso;
+  const firstWeekdayOffset = (new Date(viewYear, viewMonth, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+  const isPrevDisabled =
+    todayInfo.iso !== "" && viewYear * 12 + viewMonth <= todayInfo.yearMonth;
 
   return (
     <section id="booking" className="scroll-mt-24 py-16 sm:py-20">
@@ -168,7 +259,7 @@ export default function BookingForm() {
                   placeholder="+7 (___) ___-__-__"
                   value={phone}
                   onChange={(event) => {
-                    setPhone(event.target.value);
+                    setPhone(formatPhone(event.target.value));
                     if (errors.phone) setErrors((prev) => ({ ...prev, phone: undefined }));
                   }}
                   className={`${fieldBase} ${errors.phone ? fieldError : fieldOk}`}
@@ -185,16 +276,39 @@ export default function BookingForm() {
                   Дата визита
                 </label>
                 <div className="w-full max-w-sm">
-                  <input
+                  <button
                     id="booking-date"
-                    type="date"
-                    value={date}
-                    onChange={(event) => {
-                      setDate(event.target.value);
-                      if (errors.date) setErrors((prev) => ({ ...prev, date: undefined }));
-                    }}
-                    className={`${fieldBase} ${errors.date ? fieldError : fieldOk}`}
-                  />
+                    type="button"
+                    onClick={openCalendar}
+                    aria-haspopup="dialog"
+                    className={`${fieldBase} ${errors.date ? fieldError : fieldOk} flex items-center justify-between gap-3 text-left`}
+                  >
+                    <span className={date ? "text-coffee" : "text-muted"}>
+                      {date ? formattedDate : "Выберите дату визита"}
+                    </span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                      className="h-5 w-5 shrink-0 text-caramel"
+                    >
+                      <rect
+                        x="3.5"
+                        y="5.5"
+                        width="17"
+                        height="15"
+                        rx="2.5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="M3.5 10h17"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </button>
                 </div>
                 {errors.date ? (
                   <p role="alert" className="mt-2 text-sm text-red-700">
@@ -233,6 +347,112 @@ export default function BookingForm() {
           )}
         </div>
       </div>
+
+      <Modal
+        open={calendarOpen}
+        onClose={() => setCalendarOpen(false)}
+        title="Выберите дату визита"
+      >
+        <div>
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={prevMonth}
+              disabled={isPrevDisabled}
+              aria-label="Предыдущий месяц"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-coffee/15 text-coffee transition hover:bg-latte/60 disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="h-5 w-5"
+              >
+                <polyline
+                  points="14.5 5 7.5 12 14.5 19"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <div className="font-display text-xl text-coffee">
+              {MONTH_NAMES[viewMonth]} {viewYear}
+            </div>
+
+            <button
+              type="button"
+              onClick={nextMonth}
+              aria-label="Следующий месяц"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-coffee/15 text-coffee transition hover:bg-latte/60 disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                className="h-5 w-5"
+              >
+                <polyline
+                  points="9.5 5 16.5 12 9.5 19"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div className="mt-5 grid grid-cols-7 gap-1 text-center">
+            {WEEKDAYS.map((d) => (
+              <span
+                key={d}
+                className="text-xs font-semibold uppercase tracking-wide text-muted"
+              >
+                {d}
+              </span>
+            ))}
+
+            {Array.from({ length: firstWeekdayOffset }, (_, i) => (
+              <span key={`empty-${i}`} aria-hidden="true" />
+            ))}
+
+            {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
+              const iso = dayISO(day);
+              const isPast = iso < today;
+              const isSelected = iso === date;
+              const isToday = iso === today;
+
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  disabled={isPast}
+                  onClick={() => selectDay(day)}
+                  aria-label={`${day} ${MONTH_NAMES[viewMonth]} ${viewYear}`}
+                  aria-pressed={isSelected}
+                  className={
+                    "flex aspect-square items-center justify-center rounded-full text-sm transition " +
+                    (isSelected
+                      ? "bg-caramel font-semibold text-card"
+                      : isPast
+                        ? "cursor-not-allowed text-coffee/25"
+                        : "text-coffee hover:bg-latte" + (isToday ? " ring-1 ring-caramel" : ""))
+                  }
+                >
+                  {day}
+                </button>
+              );
+            })}
+          </div>
+
+          <p className="mt-5 text-center text-sm text-muted">
+            {date ? `Выбрано: ${formattedDate}` : "Выберите день — даты в прошлом недоступны"}
+          </p>
+        </div>
+      </Modal>
     </section>
   );
 }

@@ -46,13 +46,25 @@ export default function Footer() {
                 +7 (495) 123-45-67
               </a>
             </p>
-            <p className="mt-2 text-sm text-muted">Ежедневно с 8:00</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Пн–Пт: 8:00–22:00 · Сб–Вс: 9:00–23:00
+            </p>
           </div>
         </div>
 
         <div className="flex flex-col gap-2 border-t border-coffee/10 py-6 text-sm text-muted sm:flex-row sm:justify-between">
           <span>© 2026 Кофейня «Тёплая чашка»</span>
-          <span>Демонстрационный сайт</span>
+          <span>
+            Демонстрационный сайт · сделано{" "}
+            <a
+              href="https://danyatochka.ru"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-coffee transition-colors hover:text-caramel"
+            >
+              danyatochka.ru
+            </a>
+          </span>
         </div>
       </div>
     </footer>

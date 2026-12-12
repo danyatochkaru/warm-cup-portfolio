@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Modal from "@/components/Modal";
 import {
   MENU_CATEGORIES,
   MENU_ITEMS,
@@ -13,10 +14,13 @@ function formatPrice(price: number): string {
 
 export default function Menu() {
   const [activeCategory, setActiveCategory] = useState<MenuCategoryId>("coffee");
+  const [fullOpen, setFullOpen] = useState(false);
 
   const visibleItems = MENU_ITEMS.filter(
     (item) => item.category === activeCategory,
   );
+
+  const previewItems = visibleItems.slice(0, 6);
 
   return (
     <section id="menu" className="scroll-mt-24 py-16 sm:py-20">
@@ -29,7 +33,8 @@ export default function Menu() {
         </h2>
         <p className="mt-4 text-muted max-w-2xl">
           Кофе варим на свежей обжарке, десерты печём каждое утро, а завтраки
-          подаём весь день.
+          подаём весь день. И обновляем сезонное меню — сейчас это зимние
+          напитки и выпечка.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-2 sm:gap-3">
@@ -57,7 +62,7 @@ export default function Menu() {
           key={activeCategory}
           className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {visibleItems.map((item) => (
+          {previewItems.map((item) => (
             <article
               key={item.id}
               className="flex flex-col gap-3 rounded-3xl border border-coffee/10 bg-card p-6 shadow-sm transition hover:shadow-md"
@@ -78,11 +83,63 @@ export default function Menu() {
           ))}
         </div>
 
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => setFullOpen(true)}
+            className="rounded-full border border-coffee/20 bg-card px-7 py-3 font-medium text-coffee transition hover:border-caramel hover:text-caramel"
+          >
+            Смотреть полное меню
+          </button>
+        </div>
+
         <p className="mt-8 text-sm text-muted">
           Цены указаны в рублях. Если у вас аллергия на какой-то продукт —
           скажите бариста, подберём альтернативу.
         </p>
       </div>
+
+      <Modal
+        open={fullOpen}
+        onClose={() => setFullOpen(false)}
+        title="Полное меню"
+        wide
+      >
+        <div className="space-y-10">
+          {MENU_CATEGORIES.map((cat) => (
+            <div key={cat.id}>
+              <h3 className="font-display text-2xl text-coffee">{cat.label}</h3>
+              <ul className="mt-4 divide-y divide-coffee/10">
+                {MENU_ITEMS.filter((item) => item.category === cat.id).map(
+                  (item) => (
+                    <li
+                      key={item.id}
+                      className="flex items-start justify-between gap-4 py-3"
+                    >
+                      <div>
+                        <div className="font-medium text-coffee">
+                          {item.name}
+                        </div>
+                        <p className="mt-1 text-sm leading-relaxed text-muted">
+                          {item.description}
+                        </p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <div className="font-semibold text-caramel">
+                          {formatPrice(item.price)}
+                        </div>
+                        <div className="mt-1 text-xs text-muted">
+                          {item.serving}
+                        </div>
+                      </div>
+                    </li>
+                  ),
+                )}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Modal>
     </section>
   );
 }

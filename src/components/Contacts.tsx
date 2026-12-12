@@ -1,4 +1,12 @@
+"use client";
+
+import { useState } from "react";
+import Modal from "@/components/Modal";
+
 export default function Contacts() {
+  const [demoOpen, setDemoOpen] = useState(false);
+  const openDemo = () => setDemoOpen(true);
+
   return (
     <section id="contacts" className="scroll-mt-24 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -17,7 +25,13 @@ export default function Contacts() {
                   Адрес
                 </dt>
                 <dd className="mt-2 text-lg text-coffee">
-                  Москва, ул. Тверская, 12
+                  <button
+                    type="button"
+                    onClick={openDemo}
+                    className="text-left transition-colors hover:text-caramel"
+                  >
+                    Москва, ул. Тверская, 12
+                  </button>
                 </dd>
                 <dd className="mt-1 text-sm text-muted">
                   2 минуты от станции метро Тверская
@@ -40,6 +54,10 @@ export default function Contacts() {
                   <a
                     href="tel:+74951234567"
                     className="text-coffee transition-colors hover:text-caramel"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openDemo();
+                    }}
                   >
                     +7 (495) 123-45-67
                   </a>
@@ -54,12 +72,21 @@ export default function Contacts() {
                   <a
                     href="mailto:privet@teplaya-chashka.ru"
                     className="text-coffee transition-colors hover:text-caramel"
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openDemo();
+                    }}
                   >
                     privet@teplaya-chashka.ru
                   </a>
                 </dd>
               </div>
             </dl>
+
+            <p className="mt-6 text-sm text-muted">
+              Нажмите на адрес, телефон или почту — покажем пояснение об этом
+              сайте.
+            </p>
           </div>
 
           <div className="w-full">
@@ -72,6 +99,35 @@ export default function Contacts() {
           </div>
         </div>
       </div>
+
+      <Modal
+        open={demoOpen}
+        onClose={() => setDemoOpen(false)}
+        title="Это демонстрационный проект"
+      >
+        <div className="space-y-4">
+          <p className="leading-relaxed text-muted">
+            Кофейня «Тёплая чашка» вымышлена, а этот сайт — демонстрационный
+            проект для портфолио. Адрес на Тверской, телефон +7 (495) 123-45-67
+            и почта privet@teplaya-chashka.ru тоже ненастоящие.
+          </p>
+          <p className="leading-relaxed text-muted">
+            Поэтому клик по контактам никуда не ведёт: звонок не совершится и
+            письмо не уйдёт. Форма бронирования на этой странице тоже никуда не
+            отправляет данные — она просто показывает, как выглядит экран
+            успеха.
+          </p>
+          <div className="pt-2 text-center">
+            <button
+              type="button"
+              onClick={() => setDemoOpen(false)}
+              className="rounded-full bg-caramel px-6 py-3 font-medium text-card transition hover:bg-caramel/85"
+            >
+              Понятно
+            </button>
+          </div>
+        </div>
+      </Modal>
     </section>
   );
 }

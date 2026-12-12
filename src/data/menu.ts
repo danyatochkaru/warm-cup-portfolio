@@ -1,4 +1,4 @@
-export type MenuCategoryId = "coffee" | "desserts" | "breakfasts";
+export type MenuCategoryId = "coffee" | "desserts" | "breakfasts" | "seasonal";
 
 export interface MenuItem {
   id: string;
@@ -13,6 +13,7 @@ export const MENU_CATEGORIES: { id: MenuCategoryId; label: string }[] = [
   { id: "coffee", label: "Кофе" },
   { id: "desserts", label: "Десерты" },
   { id: "breakfasts", label: "Завтраки" },
+  { id: "seasonal", label: "Сезонное" },
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
@@ -68,6 +69,42 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       "Сливочный взбитый раф с настоящей корицей и мускатным орехом — десерт по вкусу и кофе по действию.",
     price: 380,
+    serving: "300 мл",
+    category: "coffee",
+  },
+  {
+    id: "coffee-espresso-tonic",
+    name: "Эспрессо-тоник",
+    description:
+      "Цитрусовый тоник со льдом и двойная порция эспрессо — горько-свежий контраст, который просыпает лучше кофе.",
+    price: 350,
+    serving: "250 мл",
+    category: "coffee",
+  },
+  {
+    id: "coffee-cortado",
+    name: "Кортадо",
+    description:
+      "Короткий эспрессо с небольшим количеством горячего молока — плотный, почти без пенки, чтобы не перебить вкус зёрен.",
+    price: 300,
+    serving: "120 мл",
+    category: "coffee",
+  },
+  {
+    id: "coffee-v60",
+    name: "Пуровер V60",
+    description:
+      "Воронковый метод из одного лота недели: завариваем при вас и раскрываем вкус по стадиям, от ягодного до медового.",
+    price: 380,
+    serving: "300 мл",
+    category: "coffee",
+  },
+  {
+    id: "coffee-cold-brew",
+    name: "Колд брю",
+    description:
+      "Зёрна семнадцать часов настаивались в холодной воде, поэтому напиток получается сладким, без горечи и с плотным телом.",
+    price: 360,
     serving: "300 мл",
     category: "coffee",
   },
@@ -127,6 +164,42 @@ export const MENU_ITEMS: MenuItem[] = [
     serving: "110 г",
     category: "desserts",
   },
+  {
+    id: "desserts-canele",
+    name: "Канеле",
+    description:
+      "Песочный бисквит, пропитанный ванильным кремом, и тёмная шоколадная корочка — маленький французский полуденный десерт.",
+    price: 260,
+    serving: "70 г",
+    category: "desserts",
+  },
+  {
+    id: "desserts-lemon-tart",
+    name: "Тарт с лимоном",
+    description:
+      "Кремовый лимонный курд в песочной чаше, сверху — подпечённая безе-шапка и цедра лимона.",
+    price: 380,
+    serving: "115 г",
+    category: "desserts",
+  },
+  {
+    id: "desserts-brownie",
+    name: "Брауни с грецким орехом",
+    description:
+      "Шоколадная плотная основа с жидкой серединой и обжаренным грецким орехом — подаём чуть тёплым.",
+    price: 300,
+    serving: "90 г",
+    category: "desserts",
+  },
+  {
+    id: "desserts-eclair",
+    name: "Эклер с ванильным кремом",
+    description:
+      "Заварное тесто с глянцевой глазурью и кремом пастисьер с семенами таитянской ванили.",
+    price: 320,
+    serving: "100 г",
+    category: "desserts",
+  },
 
   // Завтраки
   {
@@ -182,5 +255,97 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 400,
     serving: "200 г",
     category: "breakfasts",
+  },
+  {
+    id: "breakfasts-quinoa-bowl",
+    name: "Киноа-боул с авокадо и яйцом",
+    description:
+      "Тёплое киноа с авокадо, яйцом пашот, семечками и лимонной заправкой — белковый завтрак без тяжёлого послевкусия.",
+    price: 540,
+    serving: "260 г",
+    category: "breakfasts",
+  },
+  {
+    id: "breakfasts-casserole",
+    name: "Творожная запеканка с вишней",
+    description:
+      "Нежная запеканка из фермерского творога с вишней, подаём тёплой с ложкой сметанного соуса.",
+    price: 390,
+    serving: "190 г",
+    category: "breakfasts",
+  },
+  {
+    id: "breakfasts-smoothie-bowl",
+    name: "Смузи-боул с манго",
+    description:
+      "Густой смузи из манго и банана, взбитый с кокосовым молоком, и сверху — свежие фрукты и гранола.",
+    price: 440,
+    serving: "250 г",
+    category: "breakfasts",
+  },
+  {
+    id: "breakfasts-omelette",
+    name: "Омлет с сыром и зеленью",
+    description:
+      "Трёхминутный омлет на среднем огне с выдержанным сыром, укропом и зелёным луком.",
+    price: 460,
+    serving: "210 г",
+    category: "breakfasts",
+  },
+
+  // Сезонное
+  {
+    id: "seasonal-cocoa",
+    name: "Какао с маршмеллоу и корицей",
+    description:
+      "Густой шоколадный какао на цельном молоке с маршмеллоу и палочкой корицы — зимний стандарт у нас.",
+    price: 340,
+    serving: "300 мл",
+    category: "seasonal",
+  },
+  {
+    id: "seasonal-gingerbread-latte",
+    name: "Пряничный латте",
+    description:
+      "Латте с сиропом из имбиря, гвоздики и бобов тонка — вкус пряничного теста в чашке.",
+    price: 380,
+    serving: "300 мл",
+    category: "seasonal",
+  },
+  {
+    id: "seasonal-seabuckthorn-punch",
+    name: "Облепиховый пунш с мёдом",
+    description:
+      "Горячий облепиховый пунш с мёдом, имбирём и палочкой корицы — кислый, тёплый и очень зимний.",
+    price: 320,
+    serving: "350 мл",
+    category: "seasonal",
+  },
+  {
+    id: "seasonal-mulled-wine",
+    name: "Глинтвейн безалкогольный с апельсином",
+    description:
+      "Виноградный сок, томящийся с апельсин, кардамоном и бадьяном, — без алкоголя, но с ощущением праздника.",
+    price: 360,
+    serving: "250 мл",
+    category: "seasonal",
+  },
+  {
+    id: "seasonal-stollen",
+    name: "Штоллен с марципаном",
+    description:
+      "Плотный шоколадный шттоллен с марципановой начинкой и цукатами, покрытый сахарной коркой.",
+    price: 420,
+    serving: "120 г",
+    category: "seasonal",
+  },
+  {
+    id: "seasonal-pecan-pie",
+    name: "Пекан-пай с карамелью",
+    description:
+      "Тёплый пекан-пай с солёной карамельной прослойкой и хрустящим песочным дном.",
+    price: 450,
+    serving: "130 г",
+    category: "seasonal",
   },
 ];
