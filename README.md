@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# «Тёплая чашка» — лендинг кофейни
 
-## Getting Started
+Демонстрационный сайт кофейни (все названия, цены и контакты вымышлены). Одностраничный лендинг, который приводит посетителя к бронированию столика.
 
-First, run the development server:
+## Скриншот
+
+![Главный экран кофейни «Тёплая чашка»](docs/screenshot.png)
+
+## Что реализовано
+
+- [x] Липкая шапка: логотип, якоря (Меню, О нас, Галерея, Отзывы, Контакты), кнопка «Забронировать», мобильное бургер-меню
+- [x] Hero с фотографией, заголовком, двумя кнопками и преимущества (3 карточки)
+- [x] Меню с вкладками Кофе / Десерты / Завтраки на `useState`: 18 позиций (по 6 в категории), у каждой название, описание, цена в ₽ и объём/вес; данные — в `src/data/menu.ts`
+- [x] «О нас»: текст + цифры (7 лет, 12 сортов зерна, 9000+ чашек в месяц, рейтинг 4,9)
+- [x] Галерея: 6 фото Unsplash, на мобильных — 2 колонки
+- [x] Отзывы: 3 карточки с именем гостя и оценкой
+- [x] Контакты: адрес, часы работы, телефон, e-mail и карта (iframe Google Maps без API-ключа)
+- [x] Форма бронирования: имя, телефон, дата, комментарий; валидация российского телефона и даты; при неверном телефоне — ошибка под полем, при корректной отправке — экран «Мы перезвоним»
+- [x] Адаптив до 360px: горизонтального скролла нет
+
+## Стек
+
+- Next.js 16 (App Router) + React 19
+- TypeScript
+- Tailwind CSS v4 (тема в `src/app/globals.css`, без `tailwind.config`)
+- Bun как пакетный менеджер и раннер скриптов
+- Шрифты: Manrope и Playfair Display (`next/font/google`, кириллица)
+- Без роутера, без state-менеджеров и без сторонних UI-библиотек — осознанно: это лендинг из одного экрана
+
+## Запуск локально
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Открой http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Команда | Что делает |
+| --- | --- |
+| `bun run build` | production-сборка |
+| `bun run start` | запуск собранной версии |
+| `bun run lint` | проверка ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Структура проекта
 
-## Learn More
+```
+src/
+├── app/
+│   ├── layout.tsx      # шрифты, метаданные, lang=ru
+│   ├── page.tsx        # композиция секций
+│   └── globals.css     # Tailwind-тема
+├── components/
+│   ├── Header.tsx
+│   ├── Hero.tsx
+│   ├── Advantages.tsx
+│   ├── Menu.tsx
+│   ├── About.tsx
+│   ├── Gallery.tsx
+│   ├── Reviews.tsx
+│   ├── Contacts.tsx
+│   ├── BookingForm.tsx
+│   └── Footer.tsx
+└── data/
+    └── menu.ts         # типы и данные меню (coffee/desserts/breakfasts, 18 позиций)
+```
 
-To learn more about Next.js, take a look at the following resources:
+Якоря секций: `#menu`, `#about`, `#gallery`, `#reviews`, `#contacts`, `#booking`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Деплой
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Сайт статичный (обе страницы prerendered), поэтому деплой тривиален. На Vercel — импортировать репозиторий, фреймворк определится как Next.js. На Netlify — build command `bun run build`, publish `.next` (или использовать Next.js runtime плагин).
 
-## Deploy on Vercel
+Деплой: _ссылка появится после публикации_
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Чего здесь нет (осознанно)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Настоящей отправки формы: данные никуда не уходят, после валидной отправки показывается экран успеха «Мы перезвоним»
+- Корзины, оплаты, регистрации и личного кабинета
+- Роутера: страница одна, навигация — якоря по секциям
+
+Цены и названия вымышленные — это демо-проект для портфолио.
+
+## Фотографии
+
+Фото: Unsplash (images.unsplash.com) — интерьер, кофе, десерты и завтраки со свободными лицензиями источника.
