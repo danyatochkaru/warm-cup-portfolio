@@ -243,20 +243,21 @@ export default function ParallaxDecor() {
       const reviewsEl = document.getElementById("reviews");
       const cupEl = document.getElementById("booking-cup");
       const steamEl = document.getElementById("booking-steam");
-      if (!reviewsEl || !cupEl) return;
+      const footerEl = document.querySelector("footer");
+      if (!reviewsEl || !cupEl || !footerEl) return;
 
       const centerOf = (el: HTMLElement) => {
         const r = el.getBoundingClientRect();
         return y + r.top + r.height / 2 - H / 2;
       };
-      // y0 — центр секции отзывов, y1 — центр ЧАШКИ: при p=1 чашка
-      // стоит ровно по центру экрана, и вся вторая половина фазы B
-      // происходит уже при видимой чашке в нижней половине экрана.
+      // y0 — центр секции отзывов, y1 — скролл, при котором верх футера
+      // только появляется у нижнего края вьюпорта: именно в этот момент
+      // анимация должна быть полностью завершена (p=1).
       const y0 = centerOf(reviewsEl);
-      // Чашка у конца страницы: её центр может быть ниже максимального
-      // скролла, тогда p=1 наступает на самом низу страницы.
+      // p=1: нижняя граница экрана касается верха футера
+      // (scrollY, при котором footerRect.top == H).
       const maxScrollY = Math.max(0, document.documentElement.scrollHeight - H);
-      const y1 = Math.min(centerOf(cupEl), maxScrollY);
+      const y1 = Math.min(y + footerEl.getBoundingClientRect().top - H, maxScrollY);
       const denom = y1 - y0;
       const p = denom > 0 ? Math.min(1, Math.max(0, (y - y0) / denom)) : 0;
 
