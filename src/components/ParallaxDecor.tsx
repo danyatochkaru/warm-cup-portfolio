@@ -6,159 +6,199 @@ type DecorKind = "bean" | "cup";
 
 type DecorItem = {
   id: string;
-  kind: DecorKind;
-  left: string;
-  top: string;
-  size: string;
-  opacity: string;
-  color: string;
+  type: DecorKind;
+  side: "left" | "right";
+  baseTop: number;
+  sizeClass: string;
   speed: number;
   rotation: number;
+  opacityClass: string;
+  colorClass: string;
+  offset: string;
   filled?: boolean;
 };
 
 const DECOR_ITEMS: DecorItem[] = [
+  // ---- Левая сторона ----
   {
     id: "left-1",
-    kind: "bean",
-    left: "1.5%",
-    top: "-5%",
-    size: "w-10",
-    opacity: "opacity-25",
-    color: "text-caramel",
-    speed: 0.12,
+    type: "bean",
+    side: "left",
+    baseTop: -0.18,
+    sizeClass: "w-12",
+    speed: 0.14,
     rotation: -18,
+    opacityClass: "opacity-25",
+    colorClass: "text-caramel",
+    offset: "2.5%",
   },
   {
     id: "left-2",
-    kind: "cup",
-    left: "3%",
-    top: "12%",
-    size: "w-16",
-    opacity: "opacity-20",
-    color: "text-[#8a5a33]",
-    speed: 0.2,
-    rotation: 12,
+    type: "cup",
+    side: "left",
+    baseTop: 0.03,
+    sizeClass: "w-16",
+    speed: 0.22,
+    rotation: 10,
+    opacityClass: "opacity-20",
+    colorClass: "text-[#9c6a35]",
+    offset: "4%",
     filled: false,
   },
   {
     id: "left-3",
-    kind: "bean",
-    left: "1%",
-    top: "28%",
-    size: "w-8",
-    opacity: "opacity-30",
-    color: "text-[#6b4226]",
-    speed: 0.28,
+    type: "bean",
+    side: "left",
+    baseTop: 0.24,
+    sizeClass: "w-9",
+    speed: 0.32,
     rotation: 24,
+    opacityClass: "opacity-30",
+    colorClass: "text-caramel",
+    offset: "2%",
   },
   {
     id: "left-4",
-    kind: "cup",
-    left: "4%",
-    top: "44%",
-    size: "w-20",
-    opacity: "opacity-15",
-    color: "text-caramel",
-    speed: 0.34,
+    type: "cup",
+    side: "left",
+    baseTop: 0.45,
+    sizeClass: "w-20",
+    speed: 0.18,
     rotation: -8,
+    opacityClass: "opacity-15",
+    colorClass: "text-[#8a5a33]",
+    offset: "4.5%",
     filled: true,
   },
   {
     id: "left-5",
-    kind: "bean",
-    left: "2%",
-    top: "60%",
-    size: "w-12",
-    opacity: "opacity-20",
-    color: "text-[#8a5a33]",
-    speed: 0.4,
-    rotation: -30,
+    type: "bean",
+    side: "left",
+    baseTop: 0.66,
+    sizeClass: "w-14",
+    speed: 0.38,
+    rotation: 30,
+    opacityClass: "opacity-25",
+    colorClass: "text-caramel",
+    offset: "3%",
   },
   {
     id: "left-6",
-    kind: "cup",
-    left: "1.5%",
-    top: "78%",
-    size: "w-24",
-    opacity: "opacity-25",
-    color: "text-[#6b4226]",
-    speed: 0.16,
-    rotation: 20,
+    type: "cup",
+    side: "left",
+    baseTop: 0.87,
+    sizeClass: "w-10",
+    speed: 0.26,
+    rotation: -14,
+    opacityClass: "opacity-20",
+    colorClass: "text-[#9c6a35]",
+    offset: "2.5%",
     filled: false,
   },
   {
-    id: "right-1",
-    kind: "bean",
-    left: "94%",
-    top: "-4%",
-    size: "w-12",
-    opacity: "opacity-20",
-    color: "text-caramel",
-    speed: 0.14,
+    id: "left-7",
+    type: "bean",
+    side: "left",
+    baseTop: 1.08,
+    sizeClass: "w-16",
+    speed: 0.16,
     rotation: 16,
+    opacityClass: "opacity-30",
+    colorClass: "text-caramel",
+    offset: "4%",
+  },
+  // ---- Правая сторона ----
+  {
+    id: "right-1",
+    type: "cup",
+    side: "right",
+    baseTop: -0.08,
+    sizeClass: "w-14",
+    speed: 0.28,
+    rotation: 12,
+    opacityClass: "opacity-20",
+    colorClass: "text-caramel",
+    offset: "3.5%",
+    filled: true,
   },
   {
     id: "right-2",
-    kind: "cup",
-    left: "92%",
-    top: "10%",
-    size: "w-16",
-    opacity: "opacity-25",
-    color: "text-[#8a5a33]",
-    speed: 0.22,
-    rotation: -14,
-    filled: true,
+    type: "bean",
+    side: "right",
+    baseTop: 0.13,
+    sizeClass: "w-11",
+    speed: 0.15,
+    rotation: -22,
+    opacityClass: "opacity-25",
+    colorClass: "text-[#9c6a35]",
+    offset: "2%",
   },
   {
     id: "right-3",
-    kind: "bean",
-    left: "96%",
-    top: "26%",
-    size: "w-10",
-    opacity: "opacity-15",
-    color: "text-[#6b4226]",
-    speed: 0.3,
-    rotation: -26,
-  },
-  {
-    id: "right-4",
-    kind: "cup",
-    left: "90%",
-    top: "42%",
-    size: "w-24",
-    opacity: "opacity-20",
-    color: "text-caramel",
+    type: "cup",
+    side: "right",
+    baseTop: 0.34,
+    sizeClass: "w-9",
     speed: 0.36,
-    rotation: 8,
+    rotation: -6,
+    opacityClass: "opacity-15",
+    colorClass: "text-caramel",
+    offset: "4.5%",
     filled: false,
   },
   {
+    id: "right-4",
+    type: "bean",
+    side: "right",
+    baseTop: 0.55,
+    sizeClass: "w-18",
+    speed: 0.2,
+    rotation: 18,
+    opacityClass: "opacity-30",
+    colorClass: "text-[#8a5a33]",
+    offset: "3%",
+  },
+  {
     id: "right-5",
-    kind: "bean",
-    left: "95%",
-    top: "58%",
-    size: "w-8",
-    opacity: "opacity-30",
-    color: "text-[#8a5a33]",
-    speed: 0.42,
-    rotation: 30,
+    type: "cup",
+    side: "right",
+    baseTop: 0.76,
+    sizeClass: "w-12",
+    speed: 0.3,
+    rotation: 8,
+    opacityClass: "opacity-20",
+    colorClass: "text-caramel",
+    offset: "2.5%",
+    filled: true,
   },
   {
     id: "right-6",
-    kind: "cup",
-    left: "93%",
-    top: "76%",
-    size: "w-20",
-    opacity: "opacity-15",
-    color: "text-[#6b4226]",
-    speed: 0.18,
-    rotation: -22,
-    filled: true,
+    type: "bean",
+    side: "right",
+    baseTop: 0.97,
+    sizeClass: "w-10",
+    speed: 0.24,
+    rotation: -28,
+    opacityClass: "opacity-25",
+    colorClass: "text-[#9c6a35]",
+    offset: "4%",
+  },
+  {
+    id: "right-7",
+    type: "cup",
+    side: "right",
+    baseTop: 1.18,
+    sizeClass: "w-16",
+    speed: 0.12,
+    rotation: 14,
+    opacityClass: "opacity-15",
+    colorClass: "text-caramel",
+    offset: "3%",
+    filled: false,
   },
 ];
 
-function BeanShape() {
+function BeanSvg() {
   return (
     <svg
       viewBox="0 0 40 56"
@@ -178,7 +218,7 @@ function BeanShape() {
   );
 }
 
-function CupShape({ filled = false }: { filled?: boolean }) {
+function CupSvg({ filled = false }: { filled?: boolean }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -209,24 +249,38 @@ export default function ParallaxDecor() {
     if (!root) return;
     const items = Array.from(root.querySelectorAll<HTMLElement>("[data-speed]"));
     let ticking = false;
+
     const update = () => {
+      const H = window.innerHeight;
+      const range = H * 1.5;
       const y = window.scrollY;
       for (const el of items) {
         const speed = Number(el.dataset.speed || 0);
         const rotation = Number(el.dataset.rotation || 0);
-        el.style.transform = `translate3d(0, ${y * speed}px, 0) rotate(${rotation}deg)`;
+        const base = Number(el.dataset.baseTop || 0) * H;
+        let pos = (base - y * speed) % range;
+        if (pos < 0) pos += range;
+        pos -= H * 0.25;
+        el.style.transform = `translate3d(0, ${pos}px, 0) rotate(${rotation}deg)`;
       }
       ticking = false;
     };
+
     const onScroll = () => {
       if (!ticking) {
         ticking = true;
         requestAnimationFrame(update);
       }
     };
+
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -235,21 +289,27 @@ export default function ParallaxDecor() {
       ref={rootRef}
       className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden 2xl:block"
     >
-      {DECOR_ITEMS.map((item) => (
-        <span
-          key={item.id}
-          className={`absolute ${item.size} ${item.opacity} ${item.color}`}
-          style={{ left: item.left, top: item.top }}
-          data-speed={item.speed}
-          data-rotation={item.rotation}
-        >
-          {item.kind === "bean" ? (
-            <BeanShape />
-          ) : (
-            <CupShape filled={item.filled} />
-          )}
-        </span>
-      ))}
+      {DECOR_ITEMS.map((item) => {
+        const side = item.side;
+        const left = side === "left" ? item.offset : undefined;
+        const right = side === "right" ? item.offset : undefined;
+        return (
+          <span
+            key={item.id}
+            className="absolute will-change-transform"
+            style={side === "left" ? { left, top: 0 } : { right, top: 0 }}
+            data-speed={item.speed}
+            data-rotation={item.rotation}
+            data-base-top={item.baseTop}
+          >
+            <span
+              className={`block ${item.sizeClass} ${item.opacityClass} ${item.colorClass}`}
+            >
+              {item.type === "bean" ? <BeanSvg /> : <CupSvg filled={item.filled} />}
+            </span>
+          </span>
+        );
+      })}
     </div>
   );
 }
