@@ -12,7 +12,7 @@ type DecorItem = {
   rotation: number;
   opacityClass: string;
   colorClass: string;
-  delay: number;
+  turnAt: number;
   spread: number;
 };
 
@@ -28,7 +28,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -18,
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
-    delay: 0,
+    turnAt: 0.04,
     spread: -30,
   },
   {
@@ -41,7 +41,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 10,
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
-    delay: 0.05,
+    turnAt: 0.31,
     spread: -14,
   },
   {
@@ -54,7 +54,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 24,
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
-    delay: 0.1,
+    turnAt: 0.12,
     spread: 0,
   },
   {
@@ -67,7 +67,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -8,
     opacityClass: "opacity-15",
     colorClass: "text-[#8a5a33]",
-    delay: 0.15,
+    turnAt: 0.44,
     spread: 16,
   },
   {
@@ -80,7 +80,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 30,
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
-    delay: 0.2,
+    turnAt: 0.07,
     spread: 30,
   },
   {
@@ -93,7 +93,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -14,
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
-    delay: 0.25,
+    turnAt: 0.26,
     spread: -22,
   },
   {
@@ -106,7 +106,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 16,
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
-    delay: 0.3,
+    turnAt: 0.18,
     spread: 8,
   },
   // ---- Правая сторона ----
@@ -120,7 +120,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 12,
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
-    delay: 0.08,
+    turnAt: 0.22,
     spread: 22,
   },
   {
@@ -133,7 +133,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -22,
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
-    delay: 0.13,
+    turnAt: 0.02,
     spread: -8,
   },
   {
@@ -146,7 +146,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -6,
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
-    delay: 0.18,
+    turnAt: 0.48,
     spread: 30,
   },
   {
@@ -159,7 +159,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 18,
     opacityClass: "opacity-30",
     colorClass: "text-[#8a5a33]",
-    delay: 0.23,
+    turnAt: 0.15,
     spread: -28,
   },
   {
@@ -172,7 +172,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 8,
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
-    delay: 0.28,
+    turnAt: 0.36,
     spread: 4,
   },
   {
@@ -185,7 +185,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: -28,
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
-    delay: 0.33,
+    turnAt: 0.09,
     spread: -18,
   },
   {
@@ -198,7 +198,7 @@ const DECOR_ITEMS: DecorItem[] = [
     rotation: 14,
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
-    delay: 0.38,
+    turnAt: 0.27,
     spread: 14,
   },
 ];
@@ -261,7 +261,7 @@ export default function ParallaxDecor() {
       const targetY = cup.top + cup.height * 0.335;
 
       if (steamEl) {
-        steamEl.style.opacity = String(Math.min(1, Math.max(0, (p - 0.9) / 0.1)));
+        steamEl.style.opacity = String(Math.min(1, Math.max(0, (p - 0.96) / 0.04)));
       }
 
       for (const el of items) {
@@ -269,7 +269,7 @@ export default function ParallaxDecor() {
         const rotation = Number(el.dataset.rotation || 0);
         const base = Number(el.dataset.baseTop || 0) * H;
         const offset = Number(el.dataset.offset || 0);
-        const delay = Number(el.dataset.delay || 0);
+        const turnAt = Number(el.dataset.turnAt || 0);
         const beanW = el.offsetWidth || 40;
         const beanH = el.offsetHeight || 56;
 
@@ -288,41 +288,37 @@ export default function ParallaxDecor() {
         let opacity = 1;
         let scale = 1;
 
-        if (p > 0) {
+        if (p > turnAt) {
           const targetBeanX = targetX - beanW / 2;
           const rimBeanY = targetY - beanH / 2;
-          // Точка сбора: над чашкой, но не ниже видимой зоны экрана,
-          // иначе зёрна собирались бы под экраном и были не видны,
-          // пока форма только появляется в кадре.
+          // Точка сбора: над чашкой, но не ниже видимой зоны экрана
           const gatherTopY = Math.min(rimBeanY - 110, H - 170 - beanH / 2);
           const gatherLeftX = targetBeanX;
-          const pGather = 0.4 + delay * 0.4;
-          const startFallY = wrapPos(y0);
           const spread = Number(el.dataset.spread || 0);
-
-          // Индивидуальные смещения точки сбора: облако вокруг центра, а не одна точка
           const gatherOffsetX = spread * 2.2;
           const gatherTopYI = gatherTopY + (offset - 0.36) * 120;
           const gatherLeftXI = gatherLeftX + gatherOffsetX;
 
-          if (p <= pGather) {
-            // Сегмент 1: плавный поворот траектории в точку сбора у низа экрана по центру
-            const t = p / pGather;
+          if (p <= turnAt + 0.28) {
+            // Сегмент 1: от точки поворота (фазовая позиция в момент turnAt) —
+            // плавный доворот в свою точку сбора облака.
+            const t = (p - turnAt) / 0.28;
             const e = t * t * (3 - 2 * t);
+            const turnY = wrapPos(y0 + turnAt * (y1 - y0));
             x = startX + (gatherLeftXI - startX) * e;
-            yPos = startFallY + (gatherTopYI - startFallY) * e;
+            yPos = turnY + (gatherTopYI - turnY) * e;
           } else {
-            // Сегмент 2: из точки сбора — в гладь чашки (цель едет вверх вместе
-            // с чашкой, зерно встречает её и проваливается под гладь с fade)
-            const r = Math.min(1, Math.max(0, (p - pGather) / (1 - pGather)));
+            // Сегмент 2: из точки сбора — в свою точку глади, с ускорением,
+            // уменьшением вдвое и провалом под гладь в конце.
+            const gatherEnd = turnAt + 0.28;
+            const finishAt = Math.min(0.96, gatherEnd + 0.3);
+            const r = Math.min(1, Math.max(0, (p - gatherEnd) / (finishAt - gatherEnd)));
             const e = r * r;
             x = gatherLeftXI + (targetBeanX + spread - gatherLeftXI) * e;
             yPos = gatherTopYI + (rimBeanY - gatherTopYI) * e;
-            // После сбора в облако зерно плавно уменьшается вдвое к глади:
-            // размер становится пропорциональным чашке, а не исходному крупному.
             scale = 1 - 0.5 * e;
             if (r > 0.85) {
-              const sink = (r - 0.85) / 0.2;
+              const sink = (r - 0.85) / 0.15;
               opacity = 1 - sink;
               scale *= 1 - 0.55 * sink;
               yPos += sink * 10;
@@ -368,7 +364,7 @@ export default function ParallaxDecor() {
           data-base-top={item.baseTop}
           data-offset={item.offset}
           data-side={item.side}
-          data-delay={item.delay}
+          data-turn-at={item.turnAt}
           data-spread={item.spread}
         >
           <span
