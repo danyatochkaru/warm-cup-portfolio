@@ -227,6 +227,11 @@ export default function ParallaxDecor() {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const steamInitial = document.getElementById("booking-steam");
+    if (window.innerWidth < 1536 && steamInitial) {
+      steamInitial.style.opacity = "1";
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = rootRef.current;
     if (!root) return;
@@ -267,7 +272,10 @@ export default function ParallaxDecor() {
       const targetY = cup.top + cup.height * 0.335;
 
       if (steamEl) {
-        steamEl.style.opacity = String(Math.min(1, Math.max(0, (p - 0.97) / 0.03)));
+        steamEl.style.opacity =
+          window.innerWidth < 1536
+            ? "1"
+            : String(Math.min(1, Math.max(0, (p - 0.97) / 0.03)));
       }
 
       for (const el of items) {
