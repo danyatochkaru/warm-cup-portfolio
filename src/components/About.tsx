@@ -19,7 +19,7 @@ export default function About() {
             />
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
               <Image
-                src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1400&auto=format&fit=crop"
+                src="/images/about.jpg"
                 alt="Бариста готовит кофе"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

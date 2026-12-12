@@ -2,27 +2,27 @@ import Image from "next/image";
 
 const PHOTOS: { src: string; alt: string }[] = [
   {
-    src: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/gallery-1.jpg",
     alt: "Интерьер кофейни",
   },
   {
-    src: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/gallery-2.jpg",
     alt: "Чашка кофе в руках",
   },
   {
-    src: "https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/gallery-3.jpg",
     alt: "Десерт кофейни",
   },
   {
-    src: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/gallery-4.jpg",
     alt: "Завтрак с ягодами",
   },
   {
-    src: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/gallery-5.jpg",
     alt: "Кофейные зёрна и чашка",
   },
   {
-    src: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?q=80&w=1200&auto=format&fit=crop",
+    src: "/images/gallery-6.jpg",
     alt: "Гости за столиками кофейни",
   },
 ];
