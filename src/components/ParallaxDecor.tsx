@@ -2,199 +2,189 @@
 
 import { useEffect, useRef } from "react";
 
-type DecorKind = "bean" | "cup";
-
 type DecorItem = {
   id: string;
-  type: DecorKind;
   side: "left" | "right";
   baseTop: number;
+  offset: number;
   sizeClass: string;
   speed: number;
   rotation: number;
   opacityClass: string;
   colorClass: string;
-  offset: string;
-  filled?: boolean;
+  delay: number;
 };
 
 const DECOR_ITEMS: DecorItem[] = [
   // ---- Левая сторона ----
   {
     id: "left-1",
-    type: "bean",
     side: "left",
     baseTop: -0.18,
+    offset: 0.08,
     sizeClass: "w-12",
     speed: 0.14,
     rotation: -18,
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
-    offset: "8%",
+    delay: 0,
   },
   {
     id: "left-2",
-    type: "cup",
     side: "left",
     baseTop: 0.03,
+    offset: 0.42,
     sizeClass: "w-16",
     speed: 0.22,
     rotation: 10,
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
-    offset: "42%",
-    filled: false,
+    delay: 0.05,
   },
   {
     id: "left-3",
-    type: "bean",
     side: "left",
     baseTop: 0.24,
+    offset: 0.18,
     sizeClass: "w-9",
     speed: 0.32,
     rotation: 24,
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
-    offset: "18%",
+    delay: 0.1,
   },
   {
     id: "left-4",
-    type: "cup",
     side: "left",
     baseTop: 0.45,
+    offset: 0.55,
     sizeClass: "w-20",
     speed: 0.18,
     rotation: -8,
     opacityClass: "opacity-15",
     colorClass: "text-[#8a5a33]",
-    offset: "55%",
-    filled: true,
+    delay: 0.15,
   },
   {
     id: "left-5",
-    type: "bean",
     side: "left",
     baseTop: 0.66,
+    offset: 0.28,
     sizeClass: "w-14",
     speed: 0.38,
     rotation: 30,
     opacityClass: "opacity-25",
     colorClass: "text-caramel",
-    offset: "28%",
+    delay: 0.2,
   },
   {
     id: "left-6",
-    type: "cup",
     side: "left",
     baseTop: 0.87,
+    offset: 0.64,
     sizeClass: "w-10",
     speed: 0.26,
     rotation: -14,
     opacityClass: "opacity-20",
     colorClass: "text-[#9c6a35]",
-    offset: "64%",
-    filled: false,
+    delay: 0.25,
   },
   {
     id: "left-7",
-    type: "bean",
     side: "left",
     baseTop: 1.08,
+    offset: 0.12,
     sizeClass: "w-16",
     speed: 0.16,
     rotation: 16,
     opacityClass: "opacity-30",
     colorClass: "text-caramel",
-    offset: "12%",
+    delay: 0.3,
   },
   // ---- Правая сторона ----
   {
     id: "right-1",
-    type: "cup",
     side: "right",
     baseTop: -0.08,
+    offset: 0.16,
     sizeClass: "w-14",
     speed: 0.28,
     rotation: 12,
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
-    offset: "16%",
-    filled: true,
+    delay: 0.08,
   },
   {
     id: "right-2",
-    type: "bean",
     side: "right",
     baseTop: 0.13,
+    offset: 0.52,
     sizeClass: "w-11",
     speed: 0.15,
     rotation: -22,
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
-    offset: "52%",
+    delay: 0.13,
   },
   {
     id: "right-3",
-    type: "cup",
     side: "right",
     baseTop: 0.34,
+    offset: 0.3,
     sizeClass: "w-9",
     speed: 0.36,
     rotation: -6,
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
-    offset: "30%",
-    filled: false,
+    delay: 0.18,
   },
   {
     id: "right-4",
-    type: "bean",
     side: "right",
     baseTop: 0.55,
+    offset: 0.58,
     sizeClass: "w-18",
     speed: 0.2,
     rotation: 18,
     opacityClass: "opacity-30",
     colorClass: "text-[#8a5a33]",
-    offset: "58%",
+    delay: 0.23,
   },
   {
     id: "right-5",
-    type: "cup",
     side: "right",
     baseTop: 0.76,
+    offset: 0.08,
     sizeClass: "w-12",
     speed: 0.3,
     rotation: 8,
     opacityClass: "opacity-20",
     colorClass: "text-caramel",
-    offset: "8%",
-    filled: true,
+    delay: 0.28,
   },
   {
     id: "right-6",
-    type: "bean",
     side: "right",
     baseTop: 0.97,
+    offset: 0.44,
     sizeClass: "w-10",
     speed: 0.24,
     rotation: -28,
     opacityClass: "opacity-25",
     colorClass: "text-[#9c6a35]",
-    offset: "44%",
+    delay: 0.33,
   },
   {
     id: "right-7",
-    type: "cup",
     side: "right",
     baseTop: 1.18,
+    offset: 0.22,
     sizeClass: "w-16",
     speed: 0.12,
     rotation: 14,
     opacityClass: "opacity-15",
     colorClass: "text-caramel",
-    offset: "22%",
-    filled: false,
+    delay: 0.38,
   },
 ];
 
@@ -218,28 +208,6 @@ function BeanSvg() {
   );
 }
 
-function CupSvg({ filled = false }: { filled?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-full w-full"
-      fill={filled ? "currentColor" : "none"}
-      fillOpacity={filled ? 0.35 : 0}
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
-      <path d="M16 9h2.5a2.5 2.5 0 0 1 0 5H16" />
-      <path d="M7 3.5c.8 1 .8 2 0 3" />
-      <path d="M11 3.5c.8 1 .8 2 0 3" />
-    </svg>
-  );
-}
-
 export default function ParallaxDecor() {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -252,16 +220,76 @@ export default function ParallaxDecor() {
 
     const update = () => {
       const H = window.innerHeight;
-      const range = H * 1.5;
+      const W = window.innerWidth;
       const y = window.scrollY;
+      const range = H * 1.5;
+      const zoneW = Math.max(0, (W - 1152) / 2);
+
+      const reviewsEl = document.getElementById("reviews");
+      const bookingEl = document.getElementById("booking");
+      const cupEl = document.getElementById("booking-cup");
+      const steamEl = document.getElementById("booking-steam");
+      if (!reviewsEl || !bookingEl || !cupEl) return;
+
+      const centerOf = (el: HTMLElement) => {
+        const r = el.getBoundingClientRect();
+        return y + r.top + r.height / 2 - H / 2;
+      };
+      const y0 = centerOf(reviewsEl);
+      const y1 = centerOf(bookingEl);
+      const denom = y1 - y0;
+      const p = denom > 0 ? Math.min(1, Math.max(0, (y - y0) / denom)) : 0;
+
+      const cup = cupEl.getBoundingClientRect();
+      const targetX = cup.left + cup.width / 2;
+      // Гладь кофе в SVG чашки: cy=62 из viewBox 185 -> 0.335 высоты элемента
+      const targetY = cup.top + cup.height * 0.335;
+
+      if (steamEl) {
+        steamEl.style.opacity = String(Math.min(1, Math.max(0, (p - 0.82) / 0.18)));
+      }
+
       for (const el of items) {
         const speed = Number(el.dataset.speed || 0);
         const rotation = Number(el.dataset.rotation || 0);
         const base = Number(el.dataset.baseTop || 0) * H;
-        let pos = (base - y * speed) % range;
-        if (pos < 0) pos += range;
-        pos -= H * 0.25;
-        el.style.transform = `translate3d(0, ${pos}px, 0) rotate(${rotation}deg)`;
+        const offset = Number(el.dataset.offset || 0);
+        const delay = Number(el.dataset.delay || 0);
+        const beanW = el.offsetWidth || 40;
+        const beanH = el.offsetHeight || 56;
+
+        const startX =
+          el.dataset.side === "left" ? zoneW * offset : W - zoneW * offset - beanW;
+
+        // Фаза A: падение ровно вниз с wrap-around
+        const wrapPos = (yy: number) => {
+          let pos = (base + yy * speed) % range;
+          if (pos < 0) pos += range;
+          return pos - H * 0.25;
+        };
+
+        let x = startX;
+        let yPos = wrapPos(y);
+        let opacity = 1;
+        let scale = 1;
+
+        if (p > 0) {
+          const pi = Math.min(1, Math.max(0, (p - delay) / (1 - delay)));
+          const e = pi * pi * (3 - 2 * pi);
+          const startFallY = wrapPos(y0);
+          x = startX + (targetX - beanW / 2 - startX) * e;
+          yPos = startFallY + (targetY - beanH / 2 - startFallY) * e;
+          yPos -= Math.sin(e * Math.PI) * 26;
+          if (pi > 0.85) {
+            const sink = (pi - 0.85) / 0.15;
+            opacity = 1 - sink;
+            scale = 1 - 0.55 * sink;
+            yPos += sink * 10;
+          }
+        }
+
+        el.style.opacity = String(opacity);
+        el.style.transform = `translate3d(${x}px, ${yPos}px, 0) rotate(${rotation}deg) scale(${scale})`;
       }
       ticking = false;
     };
@@ -283,39 +311,30 @@ export default function ParallaxDecor() {
     };
   }, []);
 
-  const renderItem = (item: DecorItem) => (
-    <span
-      key={item.id}
-      className="absolute will-change-transform"
-      style={
-        item.side === "left"
-          ? { left: item.offset, top: 0 }
-          : { right: item.offset, top: 0 }
-      }
-      data-speed={item.speed}
-      data-rotation={item.rotation}
-      data-base-top={item.baseTop}
-    >
-      <span
-        className={`block ${item.sizeClass} ${item.opacityClass} ${item.colorClass}`}
-      >
-        {item.type === "bean" ? <BeanSvg /> : <CupSvg filled={item.filled} />}
-      </span>
-    </span>
-  );
-
   return (
     <div
       aria-hidden="true"
       ref={rootRef}
       className="pointer-events-none fixed inset-0 z-0 hidden overflow-hidden 2xl:block"
     >
-      <div className="absolute inset-y-0 left-0 w-[calc((100vw-72rem)/2)]">
-        {DECOR_ITEMS.filter((item) => item.side === "left").map(renderItem)}
-      </div>
-      <div className="absolute inset-y-0 right-0 w-[calc((100vw-72rem)/2)]">
-        {DECOR_ITEMS.filter((item) => item.side === "right").map(renderItem)}
-      </div>
+      {DECOR_ITEMS.map((item) => (
+        <span
+          key={item.id}
+          className="absolute left-0 top-0 will-change-transform"
+          data-speed={item.speed}
+          data-rotation={item.rotation}
+          data-base-top={item.baseTop}
+          data-offset={item.offset}
+          data-side={item.side}
+          data-delay={item.delay}
+        >
+          <span
+            className={`block ${item.sizeClass} ${item.opacityClass} ${item.colorClass}`}
+          >
+            <BeanSvg />
+          </span>
+        </span>
+      ))}
     </div>
   );
 }

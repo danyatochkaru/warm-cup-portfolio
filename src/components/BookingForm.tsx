@@ -387,6 +387,41 @@ export default function BookingForm() {
             </form>
           )}
         </div>
+
+        <div id="booking-cup" aria-hidden="true" className="relative mx-auto mt-10 w-40 sm:w-48">
+          <svg viewBox="0 0 220 185" className="h-auto w-full" fill="none">
+            <g
+              id="booking-steam"
+              style={{ opacity: 0 }}
+              stroke="#b06a28"
+              strokeWidth="5"
+              strokeLinecap="round"
+            >
+              <path className="steam-wisp" d="M84 42 C 77 32, 91 26, 84 12" />
+              <path className="steam-wisp" style={{ animationDelay: "0.7s" }} d="M110 46 C 103 34, 117 28, 110 10" />
+              <path className="steam-wisp" style={{ animationDelay: "1.4s" }} d="M136 42 C 129 32, 143 26, 136 12" />
+            </g>
+            <ellipse cx="110" cy="170" rx="80" ry="10" fill="#eadbc8" />
+            <path
+              d="M45 62 L175 62 L165 146 C 163 159, 152 166, 139 166 L81 166 C 68 166, 57 159, 55 146 Z"
+              fill="#fffdf8"
+              stroke="#b06a28"
+              strokeWidth="3"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M172 82 C 197 86, 199 118, 166 124"
+              fill="none"
+              stroke="#b06a28"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+            <ellipse cx="110" cy="62" rx="65" ry="12" fill="#4a2c1a" />
+            <ellipse cx="95" cy="59" rx="28" ry="5" fill="#6f4a2f" opacity="0.85" />
+            <ellipse cx="110" cy="112" rx="13" ry="18" fill="#b06a28" opacity="0.55" transform="rotate(18 110 112)" />
+            <path d="M110 95 C 103 105, 117 119, 110 129" stroke="#fffdf8" strokeWidth="2.5" fill="none" strokeLinecap="round" opacity="0.8" />
+          </svg>
+        </div>
       </div>
 
       <Modal
