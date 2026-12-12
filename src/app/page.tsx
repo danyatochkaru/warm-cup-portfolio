@@ -2,6 +2,11 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Advantages from "@/components/Advantages";
 import Menu from "@/components/Menu";
+import About from "@/components/About";
+import Gallery from "@/components/Gallery";
+import Reviews from "@/components/Reviews";
+import Contacts from "@/components/Contacts";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -11,13 +16,12 @@ export default function Home() {
         <Hero />
         <Advantages />
         <Menu />
+        <About />
+        <Gallery />
+        <Reviews />
+        <Contacts />
       </main>
-      <footer className="border-t border-coffee/10 py-8">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-sm text-muted flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2026 Кофейня «Тёплая чашка»</span>
-          <span>Демонстрационный сайт</span>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }
