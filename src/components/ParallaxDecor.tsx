@@ -301,22 +301,26 @@ export default function ParallaxDecor() {
 
           if (p <= turnAt + 0.28) {
             // Сегмент 1: от точки поворота (фазовая позиция в момент turnAt) —
-            // плавный доворот в свою точку сбора облака, ease-out.
+            // плавный старт и доворот в свою точку сбора облака по smoothstep,
+            // без рывка в начале движения.
             const t = (p - turnAt) / 0.28;
-            const e = 1 - Math.pow(1 - t, 3);
+            const e = t * t * (3 - 2 * t);
             const turnY = wrapPos(y0 + turnAt * (y1 - y0));
             x = startX + (gatherLeftXI - startX) * e;
             yPos = turnY + (gatherTopYI - turnY) * e;
           } else {
-            // Сегмент 2: из точки сбора — в свою точку глади, с ease-out
-            // (мягкое прибытие к глади без резкого удара), уменьшением вдвое
-            // и провалом под гладь в конце.
+            // Сегмент 2: из точки сбора — «прыжок» в чашку дугой.
+            // По X зерно плавно (smoothstep) доходит до своей точки глади,
+            // по Y сначала идёт по дуге вверх (член -sin(r·π)·44 даёт подъём
+            // в начале и пик примерно на середине), затем с ускорением (e=r²)
+            // падает в гладь, уменьшением вдвое и провалом под гладь в конце.
             const gatherEnd = turnAt + 0.28;
             const finishAt = Math.min(0.96, gatherEnd + 0.3);
             const r = Math.min(1, Math.max(0, (p - gatherEnd) / (finishAt - gatherEnd)));
-            const e = 1 - Math.pow(1 - r, 3);
-            x = gatherLeftXI + (targetBeanX + spread - gatherLeftXI) * e;
-            yPos = gatherTopYI + (rimBeanY - gatherTopYI) * e;
+            const e = r * r;
+            const xEase = r * r * (3 - 2 * r);
+            x = gatherLeftXI + (targetBeanX + spread - gatherLeftXI) * xEase;
+            yPos = gatherTopYI + (rimBeanY - gatherTopYI) * e - Math.sin(r * Math.PI) * 44;
             scale = 1 - 0.5 * e;
             if (r > 0.85) {
               const sink = (r - 0.85) / 0.15;
