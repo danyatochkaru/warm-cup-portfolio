@@ -34,7 +34,7 @@ const DECOR_ITEMS: DecorItem[] = [
     side: "left",
     baseTop: 0.03,
     offset: 0.42,
-    sizeClass: "w-16",
+    sizeClass: "w-12",
     speed: 0.22,
     rotation: 10,
     opacityClass: "opacity-20",
@@ -58,7 +58,7 @@ const DECOR_ITEMS: DecorItem[] = [
     side: "left",
     baseTop: 0.45,
     offset: 0.55,
-    sizeClass: "w-20",
+    sizeClass: "w-14",
     speed: 0.18,
     rotation: -8,
     opacityClass: "opacity-15",
@@ -94,7 +94,7 @@ const DECOR_ITEMS: DecorItem[] = [
     side: "left",
     baseTop: 1.08,
     offset: 0.12,
-    sizeClass: "w-16",
+    sizeClass: "w-12",
     speed: 0.16,
     rotation: 16,
     opacityClass: "opacity-30",
@@ -143,7 +143,7 @@ const DECOR_ITEMS: DecorItem[] = [
     side: "right",
     baseTop: 0.55,
     offset: 0.58,
-    sizeClass: "w-18",
+    sizeClass: "w-12",
     speed: 0.2,
     rotation: 18,
     opacityClass: "opacity-30",
@@ -179,7 +179,7 @@ const DECOR_ITEMS: DecorItem[] = [
     side: "right",
     baseTop: 1.18,
     offset: 0.22,
-    sizeClass: "w-16",
+    sizeClass: "w-12",
     speed: 0.12,
     rotation: 14,
     opacityClass: "opacity-15",
@@ -246,7 +246,7 @@ export default function ParallaxDecor() {
       const targetY = cup.top + cup.height * 0.335;
 
       if (steamEl) {
-        steamEl.style.opacity = String(Math.min(1, Math.max(0, (p - 0.82) / 0.18)));
+        steamEl.style.opacity = String(Math.min(1, Math.max(0, (p - 0.9) / 0.1)));
       }
 
       for (const el of items) {
@@ -274,17 +274,35 @@ export default function ParallaxDecor() {
         let scale = 1;
 
         if (p > 0) {
-          const pi = Math.min(1, Math.max(0, (p - delay) / (1 - delay)));
-          const e = pi * pi * (3 - 2 * pi);
+          // Каждое зерно стартует сразу (непрерывно с фазы A), но летит свою
+          // длительность 0.85..0.98 от участка p — прибытия разнесены по времени.
+          const pi = Math.min(1, Math.max(0, p / (0.85 + delay * 0.35)));
+          const targetBeanX = targetX - beanW / 2;
+          const rimBeanY = targetY - beanH / 2;
+          const gatherY = rimBeanY - 110;
           const startFallY = wrapPos(y0);
-          x = startX + (targetX - beanW / 2 - startX) * e;
-          yPos = startFallY + (targetY - beanH / 2 - startFallY) * e;
-          yPos -= Math.sin(e * Math.PI) * 26;
-          if (pi > 0.85) {
-            const sink = (pi - 0.85) / 0.15;
-            opacity = 1 - sink;
-            scale = 1 - 0.55 * sink;
-            yPos += sink * 10;
+
+          if (pi <= 0.5) {
+            // Сегмент 1: сбор в точку над чашкой (gatherY — выше глади на 110px,
+            // по центру). Зерно из любой точки (в т.ч. ниже чашки) сначала
+            // поднимается/подлетает к этой точке, а НЕ идёт в стенки чашки.
+            const t = pi / 0.5;
+            const e = t * t * (3 - 2 * t);
+            x = startX + (targetBeanX - startX) * e;
+            yPos = startFallY + (gatherY - startFallY) * e;
+          } else {
+            // Сегмент 2: строго вертикальное падение по центру в гладь,
+            // с ускорением (easeInQuad — как под гравитацией).
+            const t = (pi - 0.5) / 0.5;
+            const e = t * t;
+            x = targetBeanX;
+            yPos = gatherY + (rimBeanY - gatherY) * e;
+            if (t > 0.8) {
+              const sink = (t - 0.8) / 0.2;
+              opacity = 1 - sink;
+              scale = 1 - 0.55 * sink;
+              yPos += sink * 10;
+            }
           }
         }
 
