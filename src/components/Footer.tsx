@@ -26,6 +26,25 @@ export default function Footer() {
               Маленькая кофейня в центре города: свежая обжарка, завтраки весь
               день и десерты каждое утро.
             </p>
+            <div className="mt-5 flex flex-col items-start gap-2 text-sm">
+              <span className="font-semibold text-coffee">
+                Правовая информация
+              </span>
+              <button
+                type="button"
+                onClick={() => setLegalDoc("privacy")}
+                className="text-muted transition-colors hover:text-caramel"
+              >
+                Политика конфиденциальности
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalDoc("offer")}
+                className="text-muted transition-colors hover:text-caramel"
+              >
+                Публичная оферта
+              </button>
+            </div>
           </div>
 
           <div>
@@ -46,7 +65,9 @@ export default function Footer() {
 
           <div>
             <h3 className="font-semibold text-coffee">Контакты</h3>
-            <p className="mt-3 text-sm text-muted">Москва, ул. Тверская, 12</p>
+            <p className="mt-3 text-sm text-muted">
+              Калининград, Ленинский проспект, 30
+            </p>
             <p className="mt-2 text-sm">
               <a
                 href="tel:+74951234567"
@@ -59,24 +80,6 @@ export default function Footer() {
               Пн–Пт: 8:00–22:00 · Сб–Вс: 9:00–23:00
             </p>
           </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-coffee/10 py-5 text-sm">
-          <span className="font-semibold text-coffee">Правовая информация:</span>
-          <button
-            type="button"
-            onClick={() => setLegalDoc("privacy")}
-            className="text-muted transition-colors hover:text-caramel"
-          >
-            Политика конфиденциальности
-          </button>
-          <button
-            type="button"
-            onClick={() => setLegalDoc("offer")}
-            className="text-muted transition-colors hover:text-caramel"
-          >
-            Публичная оферта
-          </button>
         </div>
 
         <div className="flex flex-col gap-2 border-t border-coffee/10 py-6 text-sm text-muted sm:flex-row sm:justify-between">

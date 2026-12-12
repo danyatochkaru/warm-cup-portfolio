@@ -33,7 +33,7 @@ export default function Hero() {
             </div>
 
             <p className="mt-6 text-sm text-muted">
-              Ежедневно 8:00–22:00 · ул. Тверская, 12
+              Ежедневно 8:00–22:00 · Калининград, Ленинский проспект, 30
             </p>
           </div>
 

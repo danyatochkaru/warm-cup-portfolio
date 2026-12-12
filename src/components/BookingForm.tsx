@@ -352,7 +352,8 @@ export default function BookingForm() {
 
               <div className="sm:col-span-2">
                 <label htmlFor="booking-comment" className={labelBase}>
-                  Комментарий
+                  Комментарий{" "}
+                  <span className="text-xs font-normal text-muted">(необязательно)</span>
                 </label>
                 <textarea
                   id="booking-comment"
@@ -380,7 +381,7 @@ export default function BookingForm() {
                   >
                     политикой обработки персональных данных
                   </button>
-                  . Это демонстрационная форма — данные никуда не отправляются.
+                  .
                 </p>
               </div>
             </form>

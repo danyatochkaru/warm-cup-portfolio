@@ -30,11 +30,11 @@ export default function Contacts() {
                     onClick={openDemo}
                     className="text-left transition-colors hover:text-caramel"
                   >
-                    Москва, ул. Тверская, 12
+                    Калининград, Ленинский проспект, 30
                   </button>
                 </dd>
                 <dd className="mt-1 text-sm text-muted">
-                  2 минуты от станции метро Тверская
+                  5 минут пешком от Рыбной деревни
                 </dd>
               </div>
 
@@ -82,17 +82,12 @@ export default function Contacts() {
                 </dd>
               </div>
             </dl>
-
-            <p className="mt-6 text-sm text-muted">
-              Нажмите на адрес, телефон или почту — покажем пояснение об этом
-              сайте.
-            </p>
           </div>
 
           <div className="w-full">
             <iframe
-              src="https://maps.google.com/maps?q=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%A2%D0%B2%D0%B5%D1%80%D1%81%D0%BA%D0%B0%D1%8F%2012&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              title="Карта — кофейня Тёплая чашка, Москва, Тверская 12"
+              src="https://maps.google.com/maps?q=%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%2C%20%D0%9B%D0%B5%D0%BD%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2030&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              title="Карта — кофейня Тёплая чашка, Калининград, Ленинский проспект 30"
               loading="lazy"
               className="h-full min-h-[320px] w-full rounded-3xl border border-coffee/10"
             />
@@ -108,8 +103,8 @@ export default function Contacts() {
         <div className="space-y-4">
           <p className="leading-relaxed text-muted">
             Кофейня «Тёплая чашка» вымышлена, а этот сайт — демонстрационный
-            проект для портфолио. Адрес на Тверской, телефон +7 (495) 123-45-67
-            и почта privet@teplaya-chashka.ru тоже ненастоящие.
+            проект для портфолио: адрес в Калининграде, телефон +7 (495)
+            123-45-67 и почта privet@teplaya-chashka.ru тоже ненастоящие.
           </p>
           <p className="leading-relaxed text-muted">
             Поэтому клик по контактам никуда не ведёт: звонок не совершится и
