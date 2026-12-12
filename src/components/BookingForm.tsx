@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import Modal from "@/components/Modal";
 
 type FieldErrors = {
@@ -212,6 +212,22 @@ export default function BookingForm() {
     setDate(dayISO(day));
     if (errors.date) setErrors((prev) => ({ ...prev, date: undefined }));
     setCalendarOpen(false);
+  }
+
+  function handleCalendarKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (!["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"].includes(event.key)) return;
+    const active = document.activeElement;
+    if (!(active instanceof HTMLButtonElement)) return;
+    const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not([disabled])")];
+    const index = buttons.indexOf(active);
+    if (index < 0) return;
+    const offset =
+      event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : event.key === "ArrowDown" ? 7 : -7;
+    const next = buttons[index + offset];
+    if (next) {
+      event.preventDefault();
+      next.focus();
+    }
   }
 
   const trimmedName = name.trim();
@@ -547,7 +563,10 @@ export default function BookingForm() {
             </button>
           </div>
 
-          <div className="mt-5 grid grid-cols-7 gap-1 text-center">
+          <div
+            className="mt-5 grid grid-cols-7 gap-1 text-center"
+            onKeyDown={handleCalendarKeyDown}
+          >
             {WEEKDAYS.map((d) => (
               <span
                 key={d}

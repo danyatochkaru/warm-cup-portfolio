@@ -13,9 +13,34 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://warm-cup.danyatochka.ru"),
   title: "Тёплая чашка — кофейня",
   description:
     "Демонстрационный сайт кофейни: меню, галерея, бронирование столика.",
+  openGraph: {
+    title: "Тёплая чашка — кофейня",
+    description:
+      "Демонстрационный сайт кофейни: меню, галерея, бронирование столика.",
+    url: "https://warm-cup.danyatochka.ru/",
+    siteName: "Тёплая чашка",
+    locale: "ru_RU",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero.jpg",
+        width: 1600,
+        height: 1067,
+        alt: "Чашка кофе с латте-артом на деревянном столе",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Тёплая чашка — кофейня",
+    description:
+      "Демонстрационный сайт кофейни: меню, галерея, бронирование столика.",
+    images: ["/images/hero.jpg"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
