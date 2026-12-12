@@ -200,7 +200,7 @@ export default function BookingForm() {
       setViewMonth(0);
       setViewYear((prev) => prev + 1);
     } else {
-      setViewMonth((prev) => prev + 1);
+      setViewMonth((prev) => prev - 1);
     }
   }
 
@@ -268,7 +268,8 @@ export default function BookingForm() {
               </h3>
 
               <p className="mt-4 text-muted">
-                Подтвердим бронь на {formattedDate} по телефону {phone}.
+                Подтвердим бронь на {formattedDate} по телефону{" "}
+                <span className="whitespace-nowrap">{phone}</span>.
               </p>
 
               <button
