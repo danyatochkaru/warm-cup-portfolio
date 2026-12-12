@@ -301,19 +301,20 @@ export default function ParallaxDecor() {
 
           if (p <= turnAt + 0.28) {
             // Сегмент 1: от точки поворота (фазовая позиция в момент turnAt) —
-            // плавный доворот в свою точку сбора облака.
+            // плавный доворот в свою точку сбора облака, ease-out.
             const t = (p - turnAt) / 0.28;
-            const e = t * t * (3 - 2 * t);
+            const e = 1 - Math.pow(1 - t, 3);
             const turnY = wrapPos(y0 + turnAt * (y1 - y0));
             x = startX + (gatherLeftXI - startX) * e;
             yPos = turnY + (gatherTopYI - turnY) * e;
           } else {
-            // Сегмент 2: из точки сбора — в свою точку глади, с ускорением,
-            // уменьшением вдвое и провалом под гладь в конце.
+            // Сегмент 2: из точки сбора — в свою точку глади, с ease-out
+            // (мягкое прибытие к глади без резкого удара), уменьшением вдвое
+            // и провалом под гладь в конце.
             const gatherEnd = turnAt + 0.28;
             const finishAt = Math.min(0.96, gatherEnd + 0.3);
             const r = Math.min(1, Math.max(0, (p - gatherEnd) / (finishAt - gatherEnd)));
-            const e = r * r;
+            const e = 1 - Math.pow(1 - r, 3);
             x = gatherLeftXI + (targetBeanX + spread - gatherLeftXI) * e;
             yPos = gatherTopYI + (rimBeanY - gatherTopYI) * e;
             scale = 1 - 0.5 * e;
