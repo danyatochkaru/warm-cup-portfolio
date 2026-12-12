@@ -275,7 +275,7 @@ export default function ParallaxDecor() {
         steamEl.style.opacity =
           window.innerWidth < 1536
             ? "1"
-            : String(Math.min(1, Math.max(0, (p - 0.97) / 0.03)));
+            : String(Math.min(1, Math.max(0, (p - 0.88) / 0.12)));
       }
 
       for (const el of items) {
